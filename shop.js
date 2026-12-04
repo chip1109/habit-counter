@@ -6,7 +6,7 @@
 const SHOP = {
   // AmazonアソシエイトのトラッキングID（例：'yourname-22'）。
   // 設定すると、下の q がある品物に「Amazonで探す」リンクが付きます。
-  amazonTag: '',
+  amazonTag: 'chip1109kin-22',
 
   // 品物ごとのリンク。url を書くと amazonTag より優先されます
   // （楽天アフィリエイトなど、各サービスで発行した商品リンクをそのまま貼れます）。
