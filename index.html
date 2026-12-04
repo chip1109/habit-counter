@@ -127,6 +127,13 @@ label.file input{position:absolute;opacity:0;width:1px;height:1px}
 .artpick button{padding:4px;border-radius:14px;min-height:0;height:auto;background:transparent;border:2px solid transparent}
 .artpick button.on{border-color:var(--gold)}
 .artpick small{display:block;font-size:11px;font-weight:400;color:var(--mute);line-height:1.2;margin-top:2px}
+.buy{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:10px;padding:0 16px;border-radius:999px;background:var(--band);color:#fff;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
+.buy.sm{min-height:36px;margin-top:8px;padding:0 12px;font-size:13px}
+.buy.tx{display:flex;width:max-content;min-height:32px;margin-top:2px;padding:0;background:none;color:var(--goldD);font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.buy:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.prb{display:inline-block;font-size:10px;font-weight:900;line-height:1;padding:3px 5px;border-radius:4px;background:var(--gold);color:#1a1300;text-decoration:none;vertical-align:1px}
+.disc{font-size:12px;color:var(--mute);margin:14px 0 0;line-height:1.6}
+.disc .prb{margin-right:6px}
 .empty{text-align:center;padding:30px 0}
 .toast{position:fixed;left:50%;bottom:calc(24px + var(--sb));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:700;opacity:0;transition:opacity .3s;pointer-events:none;z-index:10;white-space:nowrap}
 .toast.show{opacity:1}
@@ -169,6 +176,8 @@ label.file input{position:absolute;opacity:0;width:1px;height:1px}
   </div>
   <label for="iName">名前</label><input id="iName" required maxlength="30" placeholder="例：新しい自転車">
   <label for="iPrice">値段（円）</label><input id="iPrice" type="number" min="1" step="1" inputmode="numeric" required placeholder="80000">
+  <label for="iUrl">購入ページのURL（任意）</label><input id="iUrl" type="url" inputmode="url" maxlength="2000" placeholder="https://..." autocomplete="off">
+  <p class="note" id="iUrlNote" style="margin-top:4px">入れておくと「商品ページを見る」ボタンが出ます。</p>
   <label>イラスト</label><div class="artpick" id="artpick"></div>
   <div class="dbtn"><button type="button" class="danger" id="iDel">削除</button><span style="flex:1"></span><button type="button" class="ghost" data-close>キャンセル</button><button class="primary">保存</button></div>
 </form></dialog>
@@ -201,6 +210,7 @@ label.file input{position:absolute;opacity:0;width:1px;height:1px}
 
 <div class="toast" id="toast" role="status"></div>
 <script src="art.js"></script>
+<script src="shop.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

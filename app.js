@@ -20,7 +20,25 @@ const pad = n => String(n).padStart(2,'0');
 const toLocalInput = t => { const d = new Date(t); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`; };
 const fmtDate = t => { const d = new Date(t); return `${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}`; };
 const uid = () => Math.random().toString(36).slice(2,10) + Date.now().toString(36).slice(-4);
-const defaultItems = () => DEFAULT_ITEMS.map(([n,p,art]) => ({id:uid(), n, p, art, photo:false}));
+const defaultItems = () => DEFAULT_ITEMS.map(([n,p,art]) => ({id:uid(), n, p, art, dk:art, photo:false, url:''}));
+const safeUrl = u => { try { const x = new URL(String(u).trim()); return /^https?:$/.test(x.protocol) ? x.href : ''; } catch(e) { return ''; } };
+// 品物の購入リンク。本人が入れたURLが最優先（PRなし）、次に shop.js の設定（PR付き）。
+function linkOf(i){
+  if (!i) return null;
+  const own = safeUrl(i.url || '');
+  if (own) return {href: own, aff: false, label: '商品ページを見る'};
+  const cfg = typeof SHOP !== 'undefined' && i.dk && SHOP.items && SHOP.items[i.dk];
+  if (!cfg) return null;
+  const u = safeUrl(cfg.url || '');
+  if (u) return {href: u, aff: true, label: '商品を見る'};
+  if (cfg.q && SHOP.amazonTag) return {href: `https://www.amazon.co.jp/s?k=${encodeURIComponent(cfg.q)}&tag=${encodeURIComponent(SHOP.amazonTag)}`, aff: true, label: 'Amazonで探す'};
+  return null;
+}
+function buyBtn(i, cls = ''){
+  const L = linkOf(i); if (!L) return '';
+  return `<a class="buy ${cls}" href="${esc(L.href)}" target="_blank" rel="noopener${L.aff ? ' sponsored' : ' noreferrer'}">${L.aff ? '<span class="prb">PR</span>' : ''}${L.label} →</a>`;
+}
+const hasAff = () => S.items.some(i => { const L = linkOf(i); return L && L.aff; });
 
 function sampleState(){
   const now = Date.now();
@@ -33,6 +51,8 @@ function valid(s){ return s && Array.isArray(s.habits) && Array.isArray(s.items)
 let S;
 try { S = JSON.parse(localStorage.getItem(KEY)); } catch(e) { S = null; }
 if (!valid(S)) S = sampleState();
+// 以前の版で作られた初期リストの品物に、設定と結びつけるための印（dk）を付ける
+for (const i of S.items) if (!i.dk) { const d = DEFAULT_ITEMS.find(x => x[0] === i.n && x[2] === i.art); if (d) i.dk = d[2]; }
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) { toast('保存できませんでした（容量不足の可能性）'); } }
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(()=>{});
 
@@ -162,13 +182,13 @@ function renderMain(){
   const next = G.g ? `<div class="next">${pic(G.g)}<div>
       <p>次のごほうび</p><h3>${esc(G.g.n)}</h3>
       <div class="bar"><i style="width:${(G.pAbs*100).toFixed(1)}%"></i></div>
-      <p><b class="num" style="color:var(--goldD)">${yen(G.sv)}</b> / ${yen(G.g.p)}　${G.left !== null ? `あと${G.left}日` : ''}</p></div></div>`
+      <p><b class="num" style="color:var(--goldD)">${yen(G.sv)}</b> / ${yen(G.g.p)}　${G.left !== null ? `あと${G.left}日` : ''}</p>${buyBtn(G.g, 'sm')}</div></div>`
     : `<div class="next">${pic(items[items.length-1])}<div><p>ほしいものリスト</p><h3>${items.length ? '全部買えるくらい貯まりました' : 'ほしいものを追加しましょう'}</h3></div></div>`;
   const prize = top
     ? `<div class="prize">${pic(top)}<div><p>${view === 'saved' ? '浮いたお金で' : '使ってしまったお金で'}</p>
         <h3>${esc(top.n)}が${view === 'saved' ? '買えます' : '買えました'}</h3>
         <p class="x">${Math.floor(amt / top.p).toLocaleString('ja-JP')}個分</p>
-        <div class="total num">${yen(amt)}</div></div></div>`
+        <div class="total num">${yen(amt)}</div>${view === 'saved' ? buyBtn(top) : ''}</div></div>`
     : `<div class="prize">${pic(items[0])}<div><p>${view === 'saved' ? '浮いたお金' : '使ってしまったお金'}</p>
         <h3>${view === 'saved' ? 'ここから貯まっていきます' : 'まだ少なめです'}</h3><div class="total num">${yen(amt)}</div></div></div>`;
   const note = view === 'saved'
@@ -176,7 +196,7 @@ function renderMain(){
     : `やめる前の合計 ${yen(+h.past||0)} ＋ リセット時に使った ${yen(sp - (+h.past||0))}`;
   const rows = items.length ? items.map(i => {
     const n = Math.floor(amt / i.p);
-    if (n >= 1) return `<li>${pic(i)}<div><span class="nm">${esc(i.n)}</span><span class="pr">${yen(i.p)}</span></div><span class="ct num">×${n.toLocaleString('ja-JP')}</span></li>`;
+    if (n >= 1) return `<li>${pic(i)}<div><span class="nm">${esc(i.n)}</span><span class="pr">${yen(i.p)}</span>${buyBtn(i, 'tx')}</div><span class="ct num">×${n.toLocaleString('ja-JP')}</span></li>`;
     const pc = Math.min(100, amt / i.p * 100);
     return `<li class="no">${pic(i)}<div><span class="nm">${esc(i.n)}</span><span class="pr">${yen(i.p)}</span><div class="bar"><i style="width:${pc.toFixed(1)}%"></i></div></div><span class="ct">${Math.floor(pc)}%</span></li>`;
   }).join('') : '<li><span></span><span class="note">ほしいものを追加すると、ここに並びます。</span></li>';
@@ -188,6 +208,7 @@ function renderMain(){
       <button role="tab" data-view="spent" class="${view==='spent'?'on':''}" aria-selected="${view==='spent'}">使ってしまったお金</button></div>
     ${prize}
     <div class="receipt"><ul class="rows">${rows}</ul><p class="note">${note}</p></div>
+    ${hasAff() ? `<p class="disc"><span class="prb">PR</span>「PR」の付いたリンクは広告（アフィリエイトリンク）です。リンク先で購入されると、アプリの作者に紹介料が支払われることがあります。${typeof SHOP !== 'undefined' && SHOP.amazonTag ? 'Amazonのアソシエイトとして、当アプリは適格販売により収入を得ています。' : ''}</p>` : ''}
   </section>
   <aside class="side">
     <div class="panel"><h3>ほしいものリスト</h3>
@@ -280,6 +301,9 @@ function openItem(i){
   $('#dItemT').textContent = i ? 'ほしいものを編集' : 'ほしいものを追加';
   $('#iDel').hidden = !i;
   $('#iName').value = i ? i.n : ''; $('#iPrice').value = i ? i.p : '';
+  $('#iUrl').value = i && i.url ? i.url : '';
+  const L = i && !i.url ? linkOf(i) : null;
+  $('#iUrlNote').textContent = L ? `空欄のときは、おすすめリンク（PR）を表示します。` : '入れておくと「商品ページを見る」ボタンが出ます。';
   $('#iFile').value = '';
   paintDraft(); $('#dItem').showModal();
 }
@@ -300,8 +324,10 @@ $('#fItem').addEventListener('submit', async e => {
   e.preventDefault();
   const n = $('#iName').value.trim(), p = Math.round(+$('#iPrice').value);
   if (!n || !(p > 0)) return;
+  const rawUrl = $('#iUrl').value.trim(), url = rawUrl ? safeUrl(rawUrl) : '';
+  if (rawUrl && !url) { toast('URLは https:// から始まる形で入れてください'); $('#iUrl').focus(); return; }
   const it = itemEd || {id: uid(), photo:false};
-  Object.assign(it, {n, p, art: draft.art});
+  Object.assign(it, {n, p, art: draft.art, url});
   try {
     if (draft.blob){ await Photos.put(it.id, draft.blob); if (urls[it.id]) URL.revokeObjectURL(urls[it.id]); urls[it.id] = URL.createObjectURL(draft.blob); it.photo = true; }
     else if (draft.removePhoto && it.photo){ await Photos.del(it.id); if (urls[it.id]) URL.revokeObjectURL(urls[it.id]); delete urls[it.id]; it.photo = false; }
