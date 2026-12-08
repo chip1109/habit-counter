@@ -46,7 +46,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .bar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#eceff0}
 .bar i{width:10px;height:10px;border-radius:50%;background:#c9cfd1}
 .bar span{flex:1;margin-left:8px;background:#fff;border-radius:6px;font-size:12px;padding:2px 10px;color:#555;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.shot{display:block;width:100%;aspect-ratio:16/10}
+.shot{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
 .cap{padding:14px 16px 16px}
 .cap b{display:block;font-size:18px}
 .cap small{display:block;color:#555;font-size:14px;line-height:1.6}
@@ -226,14 +226,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 {
 const yen=n=>n.toLocaleString("ja-JP")+"円";
 const works=[
-  ["喫茶こもれび","カフェ・喫茶店","メニュー、営業時間、地図、席の予約フォーム","https://claude.ai/artifact/AbVu5tKXrHpBnqt6ofwWos","komorebi-cafe.example",
-   `<rect width="320" height="200" fill="#2b1d16"/><text x="22" y="48" font-size="26" font-weight="700" fill="#fdf3e6" font-family="serif">喫茶こもれび</text><rect x="22" y="62" width="150" height="6" rx="3" fill="#7a6252"/><rect x="22" y="76" width="120" height="6" rx="3" fill="#7a6252"/><rect x="22" y="92" width="64" height="18" rx="9" fill="#d9893b"/><circle cx="96" cy="160" r="36" fill="#5f8a4a"/><circle cx="120" cy="140" r="28" fill="#6c9a52"/><rect x="150" y="110" width="140" height="90" fill="#f3e3cc"/><rect x="146" y="102" width="148" height="12" fill="#1a110c"/><rect x="164" y="138" width="60" height="44" fill="#f0a650"/><rect x="240" y="136" width="34" height="64" fill="#5f3b26"/>`],
-  ["hair salon Lumi","美容室・サロン","メニューのタブ切替、スタッフ紹介、料金がわかる予約フォーム","https://claude.ai/artifact/68T9rq3CUqWmny6xTGTp4i","lumi-hair.example",
-   `<rect width="320" height="200" fill="#ffffff"/><rect width="168" height="200" fill="#f6d9dc"/><path d="M84 40 C120 26 150 50 146 80 C132 64 112 64 104 74 C98 110 100 140 110 170 C80 196 40 186 34 150 C30 110 50 60 84 40Z" fill="#2e1a33"/><path d="M104 74 C130 66 150 84 148 104 C150 114 140 122 128 124 C116 126 108 116 104 100Z" fill="#efcabb"/><text x="184" y="74" font-size="13" fill="#b8924a" font-family="serif">hair salon</text><text x="184" y="108" font-size="34" font-weight="800" fill="#2e1a33" font-family="serif">Lumi</text><rect x="184" y="122" width="110" height="5" rx="2" fill="#d8c9da"/><rect x="184" y="134" width="90" height="5" rx="2" fill="#d8c9da"/><rect x="184" y="150" width="96" height="22" fill="#2e1a33"/>`],
-  ["そよかぜ整体院","整体院・治療院","お悩み別の説明、料金プラン、よくある質問、受付時間表","https://claude.ai/artifact/EtM1CRA8SCAr8a5TQTWAfh","soyokaze-seitai.example",
-   `<rect width="320" height="200" fill="#dff1fb"/><text x="20" y="54" font-size="15" font-weight="800" fill="#123040" font-family="sans-serif">つらい肩こり・腰痛、</text><text x="20" y="80" font-size="15" font-weight="800" fill="#123040" font-family="sans-serif">我慢していませんか？</text><rect x="20" y="96" width="140" height="6" rx="3" fill="#9fc3d6"/><rect x="20" y="110" width="120" height="6" rx="3" fill="#9fc3d6"/><rect x="20" y="130" width="100" height="24" rx="12" fill="#f2873a"/><rect x="200" y="24" width="104" height="160" rx="14" fill="#fff"/><circle cx="252" cy="58" r="14" fill="#f6d2bd"/><path d="M252 76 C232 76 226 84 224 100 L222 140 L282 140 L280 100 C278 84 272 76 252 76Z" fill="#2b8fc7"/><path d="M232 140 L230 176 L248 176 L252 152 L256 176 L274 176 L272 140Z" fill="#123040"/><circle cx="252" cy="84" r="6" fill="#f2873a"/><circle cx="262" cy="118" r="6" fill="#f2873a"/>`]
+  ["喫茶こもれび","カフェ・喫茶店","写真入りメニュー、店内ギャラリー、営業中の自動表示、席の予約フォーム","https://claude.ai/artifact/H44svoSJ9F1jxdSgMQQdQw","komorebi-cafe.example","img/cafe.jpg","喫茶こもれびのトップページ。窓際の席の写真に店名が重なっている"],
+  ["hair salon Lumi","美容室・サロン","メニューのタブ切替、スタッフ紹介、料金が自動計算される予約フォーム","https://claude.ai/artifact/BUeCZ2J3vLDU4TRQUu7NCJ","lumi-hair.example","img/salon.jpg","hair salon Lumiのトップページ。ピンクの壁とロングヘアの写真"],
+  ["そよかぜ整体院","整体院・治療院","痛む場所を押すと説明が出る人体図、料金プラン、よくある質問、受付時間表","https://claude.ai/artifact/LvKTZm7BqzW6rzKz9rx451","soyokaze-seitai.example","img/seitai.jpg","そよかぜ整体院のトップページ。背中を施術している写真と見出し"]
 ];
-document.getElementById("wins").innerHTML=works.map(([n,k,d,u,dom,svg])=>`<a class="win" href="${u}" target="_blank" rel="noopener"><div class="bar"><i></i><i></i><i></i><span>${dom}</span></div><svg class="shot" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${svg}</svg><div class="cap"><b>${n}</b><small>${k}（サンプル作品）<br>${d}</small><em>サイトを開く →</em></div></a>`).join("");
+document.getElementById("wins").innerHTML=works.map(([n,k,d,u,dom,src,alt])=>`<a class="win" href="${u}" target="_blank" rel="noopener"><div class="bar"><i></i><i></i><i></i><span>${dom}</span></div><img class="shot" src="${src}" alt="${alt}" loading="lazy"><div class="cap"><b>${n}</b><small>${k}（サンプル作品）<br>${d}</small><em>サイトを開く →</em></div></a>`).join("");
 
 const plans=[
   ["light","1ページプラン",30000,"",["縦に長い1ページのサイト","お店の紹介・メニュー・地図・連絡先","お問い合わせフォーム"],"納期 約1週間 ／ 修正2回まで無料"],
