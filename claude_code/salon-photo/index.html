@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hair salon Lumi 写真版</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE elegant, calm, a small private salon
+   IDEA a fashion-magazine page: large silhouette, fine rules, price list set like a lookbook
+   PICTURE a flowing hair silhouette in profile drawn with layered curves, blush field behind
+   COLOUR warm white, deep plum ink, blush pink field, one gold line
+   TYPE Shippori Mincho B1 + Zen Kaku Gothic New
+   LAYOUT laptop: picture left in blush field, name and booking right; phone: name, picture, button */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16101a);--ink:light-dark(#2e1a33,#f3e8f1);--sub:light-dark(#76627a,#bfaec4);--blush:light-dark(#f6d9dc,#3a2330);--soft:light-dark(#fbf0f1,#20161f);--line:light-dark(#ead7da,#3a2a38);--gold:#b8924a;--plum:#2e1a33}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding:clamp(48px,7vw,104px) max(5vw,16px)}
+.wrap{max-width:1120px;margin:0 auto}
+h1,h2,h3{font-family:"Shippori Mincho B1",serif;line-height:1.1;letter-spacing:-.01em;text-wrap:balance;margin:0;font-weight:800}
+h2{font-size:clamp(28px,4vw,42px);margin-bottom:8px}
+.lead{color:var(--sub);margin:0 0 32px}
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding:12px max(5vw,16px)}
+nav b{font-family:"Shippori Mincho B1",serif;font-size:22px;margin-right:auto}
+nav a{text-decoration:none;font-size:15px}
+nav a:hover{color:var(--gold)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:min(88svh,760px)}
+.art{background:var(--blush);position:relative;min-height:340px}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block}
+.copy{display:flex;flex-direction:column;justify-content:center;gap:22px;padding:clamp(32px,5vw,72px)}
+.copy h1{font-size:clamp(48px,7vw,84px)}
+.copy h1 small{display:block;font-size:.32em;font-weight:600;color:var(--gold);margin-bottom:10px;letter-spacing:.02em}
+.copy p{margin:0;font-size:17px;max-width:28em}
+.facts{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:15px;color:var(--sub);padding-top:16px;border-top:1px solid var(--line)}
+.btn{display:inline-flex;justify-content:center;align-items:center;min-height:50px;padding:0 28px;background:var(--plum);color:#fff;text-decoration:none;font:inherit;font-weight:700;border:0;border-radius:2px;cursor:pointer;width:max-content;max-width:100%}
+:root[data-theme=dark] .btn{background:#f3e8f1;color:#2e1a33}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn{background:#f3e8f1;color:#2e1a33}}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.strand{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.4s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.strand{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}}
+@media(max-width:760px){.hero{grid-template-columns:1fr;min-height:0}.art{order:2;min-height:300px}.copy{order:1}}
+.concept{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:clamp(20px,3vw,40px)}
+.concept div{border-top:1px solid var(--gold);padding-top:18px}
+.concept img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:16px}
+.concept h3{font-size:22px;margin-bottom:8px}
+.concept p{margin:0;color:var(--sub)}
+.menu{background:var(--soft)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.tabs button{font:inherit;font-size:15px;min-height:44px;padding:0 18px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--plum);color:#fff;border-color:var(--plum)}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 56px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.row b{font-family:"Shippori Mincho B1",serif;font-size:19px}
+.row em{font-style:normal;font-weight:700;white-space:nowrap;align-self:start}
+.row span{grid-column:1/-1;font-size:14px;color:var(--sub)}
+.note{font-size:14px;color:var(--sub);margin-top:20px}
+.shots{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(12px,2vw,24px);padding-block:clamp(48px,7vw,104px)}
+.shots figure{margin:0}
+.shots img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.say{display:flex;flex-direction:column;justify-content:center;gap:14px}
+.say p{margin:0;color:var(--sub)}
+.shots figcaption{font-size:14px;color:var(--sub);margin-top:8px}
+@media(max-width:700px){.shots{grid-template-columns:1fr}}
+.staff{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(20px,3vw,40px)}
+.person{display:grid;grid-template-columns:96px minmax(0,1fr);gap:20px;align-items:start}
+.person svg{width:96px;height:96px;border-radius:50%;background:var(--blush)}
+.person h3{font-size:22px}
+.person small{color:var(--gold);font-weight:700}
+.person p{margin:6px 0 0;color:var(--sub);font-size:15px}
+.book{background:var(--plum);color:#f6eaf2}
+.book .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(24px,4vw,56px)}
+.book h2{color:#fff}
+.book p{color:#dccbe0}
+form{display:grid;gap:14px;background:#fff;color:#2e1a33;padding:clamp(20px,3vw,32px);border-radius:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:14px}
+label{display:grid;gap:6px;font-weight:700;font-size:15px}
+input,select{font:inherit;font-size:16px;min-height:48px;padding:8px 12px;border:1px solid #d9c6cc;border-radius:2px;background:#fff;color:#2e1a33}
+form .btn{background:#2e1a33!important;color:#fff!important;width:100%}
+.total{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between;align-items:baseline;border-top:1px solid #ead7da;padding-top:12px;font-weight:700}
+.total small{width:100%;text-align:right;font-weight:400;font-size:14px;color:#76627a}
+.total strong{font-family:"Shippori Mincho B1",serif;font-size:26px;white-space:nowrap}
+.done{display:none;background:#f6d9dc;padding:12px 14px;border-radius:2px;font-size:15px}
+.done.on{display:block}
+table{border-collapse:collapse;width:100%;color:#f6eaf2}
+th,td{text-align:left;padding:10px 6px;border-bottom:1px solid #4d3352;vertical-align:top}
+th{width:6em;white-space:nowrap;color:#e8c98c}
+footer{font-size:14px;color:var(--sub);border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer b{font-family:"Shippori Mincho B1",serif;font-size:20px;color:var(--ink)}
+.sample{background:#fff3c4;color:#4a3b00;text-align:center;font-size:13px;padding:6px 16px}
+</style>
+</head>
+<body>
+<div class="sample">これはホームページ制作のサンプル作品です。店舗・スタッフ・料金は架空で、写真は Unsplash の素材を使用しています。</div>
+<nav aria-label="メニュー">
+  <b>Lumi</b>
+  <a href="#concept">コンセプト</a>
+  <a href="#menu">メニュー</a>
+  <a href="#staff">スタッフ</a>
+  <a href="#book">ご予約</a>
+</nav>
+
+<header class="hero">
+  <div class="art"><img src="img/hero.jpg" alt="ピンクの壁の前で、ウェーブのかかったロングヘアをかき上げる後ろ姿" fetchpriority="high"></div>
+  <div class="copy">
+    <h1><small>hair salon</small>Lumi</h1>
+    <p>スタイリスト2名だけの、完全予約制の小さなサロンです。カウンセリングからお仕上げまで同じスタイリストが担当し、ご自宅でも再現しやすいスタイルをご提案します。</p>
+    <a class="btn" href="#book">空き状況を見て予約する</a>
+    <div class="facts"><span>架空駅 徒歩5分</span><span>10:00〜20:00</span><span>火曜定休</span></div>
+  </div>
+</header>
+
+<section class="band" id="concept">
+  <div class="wrap">
+    <h2>Lumiが大切にしていること</h2>
+    <p class="lead">通うたびに、髪が少しずつきれいになっていくサロンでありたいと考えています。</p>
+    <div class="concept">
+      <div><img src="img/blow.jpg" alt="スタイリストがお客さまの髪をブローしている様子" loading="lazy"><h3>マンツーマン施術</h3><p>途中で担当が替わることはありません。お客さまの髪質や好みを覚えて、次回の提案に活かします。</p></div>
+      <div><img src="img/shampoo.jpg" alt="シャンプー台で髪を洗っている様子" loading="lazy"><h3>髪にやさしい薬剤</h3><p>ダメージを抑えるカラー剤とトリートメントを標準で使用しています。追加料金はかかりません。</p></div>
+      <div><img src="img/room.jpg" alt="ピンクの椅子が並ぶ明るいセット面" loading="lazy"><h3>半個室のセット面</h3><p>席は2つだけ。周りを気にせず、ゆっくりお過ごしいただけます。お子さま連れもご相談ください。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band menu" id="menu">
+  <div class="wrap">
+    <h2>メニュー・料金</h2>
+    <p class="lead">シャンプー・ブローはすべてのメニューに含まれています。</p>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="list" id="list" role="tabpanel"></div>
+    <p class="note">表示価格は税込です。ロングヘアは長さに応じて1,100円〜を追加させていただく場合があります。初めての方はすべてのメニューが10%オフになります。</p>
+  </div>
+</section>
+
+<section class="band" style="padding-block:0">
+  <div class="wrap shots">
+    <figure><img src="img/brush.jpg" alt="ブラシとドライヤーで髪を仕上げている様子" loading="lazy"><figcaption>仕上げは、ご自宅で再現しやすい乾かし方をお伝えしながら。</figcaption></figure>
+    <div class="say"><h2>帰ってからも、きれいが続くように</h2><p>カットやカラーのあとは、ご自宅での乾かし方やスタイリング剤の量まで、実際にやって見せながらお伝えします。次の日の朝、ご自分で同じ形にできることを大切にしています。</p><a class="btn" href="#book">予約する</a></div>
+  </div>
+</section>
+
+<section class="band" id="staff">
+  <div class="wrap">
+    <h2>スタッフ</h2>
+    <p class="lead">ご予約時にスタイリストを指名できます（指名料はかかりません）。</p>
+    <div class="staff" id="staffs"></div>
+  </div>
+</section>
+
+<section class="band book" id="book">
+  <div class="wrap">
+    <div>
+      <h2>ご予約</h2>
+      <p>ご希望の日時とメニューをお選びください。確認のご連絡を差し上げて、予約確定となります。</p>
+      <table>
+        <tr><th>営業時間</th><td>10:00〜20:00（カット最終受付 19:00）</td></tr>
+        <tr><th>定休日</th><td>毎週火曜日、第2・第4月曜日</td></tr>
+        <tr><th>住所</th><td>架空県ルミ市花園2-4-6 ハナゾノビル2階</td></tr>
+        <tr><th>電話</th><td>000-000-0000</td></tr>
+        <tr><th>駐車場</th><td>なし（近くにコインパーキングがあります）</td></tr>
+      </table>
+    </div>
+    <form id="form" novalidate>
+      <label for="b-menu">メニュー<select id="b-menu"></select></label>
+      <div class="two">
+        <label for="b-date">日付<input id="b-date" type="date"></label>
+        <label for="b-time">時間<select id="b-time"></select></label>
+      </div>
+      <div class="two">
+        <label for="b-staff">担当<select id="b-staff"><option>指名なし</option><option>佐倉 みお</option><option>藤野 ゆう</option></select></label>
+        <label for="b-first">ご来店<select id="b-first"><option value="1">はじめて</option><option value="0">2回目以降</option></select></label>
+      </div>
+      <label for="b-name">お名前<input id="b-name" autocomplete="name" placeholder="例：山田 花子"></label>
+      <div class="total"><span>お支払い目安</span><strong id="sum">—</strong><small id="off"></small></div>
+      <button class="btn" type="submit">この内容で予約を申し込む</button>
+      <div class="done" id="done" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div><b>hair salon Lumi</b><br>架空県ルミ市花園2-4-6 ハナゾノビル2階<br>写真：<a href="https://unsplash.com/">Unsplash</a>（Unsplash License）</div>
+    <div>電話 000-000-0000 ／ 火曜定休<br>© hair salon Lumi（サンプル）</div>
+  </div>
+</footer>
+
+<script>
+{
+const menu={
+  "カット":[["カット","似合わせカット、シャンプー・ブロー込み",5500],["前髪カット","5分ほどで仕上げます",1100],["キッズカット","小学生まで",3300]],
+  "カラー":[["カット＋カラー","根元から毛先まで全体",11000],["リタッチカラー","伸びた根元のみ",6600],["白髪ぼかしハイライト","明るくなじませる人気メニュー",14300]],
+  "パーマ":[["カット＋デジタルパーマ","乾かすだけでカールが出ます",16500],["縮毛矯正","自然なまっすぐ、前髪のみは別料金",19800]],
+  "ケア":[["髪質改善トリートメント","うるおいとツヤを内側から",7700],["ヘッドスパ（30分）","頭皮の汚れを落としてリラックス",4400]]
+};
+const yen=n=>n.toLocaleString("ja-JP")+"円";
+const tabs=document.getElementById("tabs"),list=document.getElementById("list");
+const show=k=>{
+  tabs.querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",b.dataset.k===k));
+  list.innerHTML=menu[k].map(([n,d,p])=>`<div class="row"><b>${n}</b><em>${yen(p)}</em><span>${d}</span></div>`).join("");
+};
+tabs.innerHTML=Object.keys(menu).map(k=>`<button role="tab" data-k="${k}" aria-selected="false">${k}</button>`).join("");
+tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(b.dataset.k)});
+show("カット");
+
+const staff=[
+  ["佐倉 みお","オーナースタイリスト","美容師歴12年。くせ毛を活かしたショートとボブが得意です。手入れの楽なスタイルをご提案します。","#c98f7f"],
+  ["藤野 ゆう","スタイリスト","美容師歴7年。透明感のあるカラーとハイライトが得意。白髪のお悩みもご相談ください。","#8a6a9a"]
+];
+document.getElementById("staffs").innerHTML=staff.map(([n,r,t,c])=>`<div class="person"><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="42" r="18" fill="#efcabb"/><path d="M18 96 C20 70 34 62 48 62 C62 62 76 70 78 96Z" fill="${c}"/><path d="M28 44 C26 22 40 16 50 18 C64 20 70 32 68 46 C62 34 50 30 40 34 C36 40 32 46 28 44Z" fill="#2e1a33"/></svg><div><small>${r}</small><h3>${n}</h3><p>${t}</p></div></div>`).join("");
+
+const sel=document.getElementById("b-menu");
+sel.innerHTML=Object.entries(menu).map(([k,items])=>`<optgroup label="${k}">`+items.map(([n,,p])=>`<option value="${p}">${n}（${yen(p)}）</option>`).join("")+"</optgroup>").join("");
+sel.selectedIndex=3;
+const t=document.getElementById("b-time");
+for(let h=10;h<=19;h++)for(const m of ["00","30"]){if(h===19&&m==="30")continue;t.insertAdjacentHTML("beforeend",`<option>${h}:${m}</option>`)}
+t.value="14:00";
+const d=new Date();d.setDate(d.getDate()+3);
+const p2=n=>String(n).padStart(2,"0");
+const di=document.getElementById("b-date");
+di.value=`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`;
+const first=document.getElementById("b-first"),sum=document.getElementById("sum");
+const calc=()=>{const p=Number(sel.value);const v=first.value==="1"?Math.round(p*.9):p;sum.textContent=yen(v);document.getElementById("off").textContent=first.value==="1"?`初回10%オフ適用（通常 ${yen(p)}）`:""};
+sel.addEventListener("change",calc);first.addEventListener("change",calc);calc();
+
+
+document.getElementById("form").addEventListener("submit",e=>{
+  e.preventDefault();
+  const out=document.getElementById("done"),name=document.getElementById("b-name").value.trim();
+  out.classList.add("on");
+  if(!name){out.textContent="お名前を入力してください。";return}
+  const [y,mo,da]=di.value.split("-").map(Number);const wd="日月火水木金土"[new Date(y,mo-1,da).getDay()];
+  if(wd==="火"){out.textContent="火曜日は定休日です。別の日をお選びください。";return}
+  out.textContent=`${name}様、${mo}月${da}日（${wd}）${t.value}〜「${sel.options[sel.selectedIndex].text.replace(/（.*/,"")}」で受け付けました。※サンプルサイトのため、実際には送信されません。`;
+});
+}
+</script>
+</body>
+</html>
