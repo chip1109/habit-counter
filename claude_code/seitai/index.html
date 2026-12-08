@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>そよかぜ整体院</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, reassuring, clear for people in pain
+   IDEA a clinic's friendly leaflet: a body diagram with the sore spots ticked
+   PICTURE a figure stretching, with clickable sore-spot markers that change the advice beside it
+   COLOUR clean white, sky blue field, deep navy-teal ink, warm orange accent for calls to action
+   TYPE M PLUS Rounded 1c + Noto Sans JP
+   LAYOUT laptop: headline top-left over the blue field with the body picture right; phone: headline, picture, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1a22);--ink:light-dark(#123040,#e4f1f7);--sub:light-dark(#4f6b78,#a9c2cd);--sky:light-dark(#dff1fb,#14303f);--card:light-dark(#ffffff,#132834);--line:light-dark(#d3e6ef,#24414f);--blue:#2b8fc7;--orange:#f2873a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding:clamp(44px,6vw,92px) max(5vw,16px)}
+.wrap{max-width:1120px;margin:0 auto}
+h1,h2,h3{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;line-height:1.2;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,3.6vw,38px);margin-bottom:24px}
+nav{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;padding:10px max(5vw,16px)}
+nav b{font-family:"M PLUS Rounded 1c",sans-serif;font-size:20px;margin-right:auto;color:var(--blue)}
+nav a{text-decoration:none;font-size:15px}
+nav .call{background:var(--orange);color:#fff;padding:8px 16px;border-radius:999px;font-weight:700}
+.hero{background:var(--sky)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(32px,4.6vw,52px);word-break:auto-phrase}
+.hero h1 span{display:block;font-size:.45em;color:var(--blue);margin-bottom:12px}
+.hero p{font-size:17px;margin:18px 0 24px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;background:var(--orange);color:#fff;font:inherit;font-weight:700;text-decoration:none;border:0;cursor:pointer}
+.btn.line{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.body{background:var(--card);border-radius:28px;padding:16px;display:grid;gap:8px}
+.body svg{width:100%;height:auto;max-height:420px;display:block}
+.spot{cursor:pointer}
+.spot circle:first-child{fill:var(--orange);opacity:.25;transition:r .2s}
+.spot circle:last-child{fill:var(--orange)}
+.spot[aria-pressed=true] circle:first-child{opacity:.5}
+.spot:focus{outline:none}
+.spot:focus-visible circle:last-child{stroke:var(--blue);stroke-width:4}
+.pulse{animation:pulse 2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{50%{transform:scale(1.25)}}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none}html{scroll-behavior:auto}}
+.advice{background:var(--sky);border-radius:16px;padding:14px 16px;font-size:15px}
+.advice b{color:var(--blue)}
+.hero .hint{font-size:13px;color:var(--sub);text-align:center;margin:0}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}}
+.worries{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:0;padding:0;list-style:none}
+.worries li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 48px;position:relative;font-weight:700}
+.worries li::before{content:"✓";position:absolute;left:14px;top:14px;width:24px;height:24px;border-radius:6px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:14px;line-height:1}
+.after{margin-top:24px;font-size:17px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px;counter-reset:s}
+.step{background:var(--sky);border-radius:20px;padding:20px}
+.step i{font-style:normal;display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;margin-bottom:8px}
+.step h3{font-size:19px;margin-bottom:6px}
+.step p{margin:0;font-size:15px;color:var(--sub)}
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.plan{border:2px solid var(--line);border-radius:20px;padding:24px;background:var(--card)}
+.plan.hot{border-color:var(--orange);position:relative}
+.plan.hot::after{content:"はじめての方";position:absolute;top:-14px;left:20px;background:var(--orange);color:#fff;font-size:13px;font-weight:700;padding:2px 12px;border-radius:999px}
+.plan h3{font-size:19px}
+.plan .yen{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:clamp(30px,4vw,40px);white-space:nowrap;margin:8px 0}
+.plan .yen s{font-size:16px;color:var(--sub);font-weight:500;margin-left:8px}
+.plan p{margin:0;font-size:15px;color:var(--sub)}
+.faq{background:var(--sky)}
+details{background:var(--card);border-radius:14px;margin-bottom:10px;border:1px solid var(--line)}
+summary{cursor:pointer;padding:16px 18px;font-weight:700;min-height:44px;list-style-position:outside;margin-left:18px}
+details p{margin:0;padding:0 18px 18px;color:var(--sub)}
+.access{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(24px,4vw,48px)}
+.hours{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+td.o{color:var(--blue);font-weight:700}
+td.x{color:var(--sub)}
+dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px}
+dt{font-weight:700;white-space:nowrap}
+dd{margin:0}
+.cta{background:var(--blue);color:#fff;text-align:left}
+.cta .wrap{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.cta h2{margin:0;color:#fff}
+.cta p{margin:6px 0 0;color:#dff1fb}
+.msg{display:none;margin-top:12px;background:#fff;color:#123040;border-radius:12px;padding:12px 14px;width:100%}
+.msg.on{display:block}
+footer{font-size:14px;color:var(--sub)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.sample{background:#fff3c4;color:#4a3b00;text-align:center;font-size:13px;padding:6px 16px}
+</style>
+</head>
+<body>
+<div class="sample">これはホームページ制作のサンプル作品です。院名・料金・住所はすべて架空のものです。</div>
+<nav aria-label="メニュー">
+  <b>そよかぜ整体院</b>
+  <a href="#worry">お悩み</a>
+  <a href="#flow">施術の流れ</a>
+  <a href="#price">料金</a>
+  <a href="#access">アクセス</a>
+  <a class="call" href="#cta">予約する</a>
+</nav>
+
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <h1><span>架空駅から徒歩2分・夜20時まで</span>つらい肩こり・腰痛、<br>ひとりで我慢していませんか？</h1>
+      <p>そよかぜ整体院は、ボキボキしないやさしい整体の院です。原因をていねいに探して、通う回数ができるだけ少なくて済むよう、ご自宅でできるストレッチもお伝えします。</p>
+      <div class="btns">
+        <a class="btn" href="#cta">初回 3,980円で予約する</a>
+        <a class="btn line" href="#flow">施術の流れを見る</a>
+      </div>
+    </div>
+    <div class="body">
+      <svg viewBox="0 0 360 420" role="group" aria-label="気になる場所を選べる人体のイラスト">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc3e8"/><stop offset="1" stop-color="#2b8fc7"/></linearGradient></defs>
+        <ellipse cx="180" cy="404" rx="110" ry="12" fill="#2b8fc7" opacity=".15"/>
+        <circle cx="180" cy="62" r="34" fill="#f6d2bd"/>
+        <path d="M150 50 C150 26 168 20 182 20 C200 20 214 32 212 54 C200 40 172 40 150 50Z" fill="#123040"/>
+        <path d="M180 100 C140 100 118 112 112 150 L102 250 L130 254 L140 170 L144 250 L216 250 L220 170 L230 254 L258 250 L248 150 C242 112 220 100 180 100Z" fill="url(#g)"/>
+        <path d="M112 150 L60 92 L48 104 L102 176Z M248 150 L300 92 L312 104 L258 176Z" fill="#f6d2bd"/>
+        <path d="M144 250 L136 396 L168 396 L180 290 L192 396 L224 396 L216 250Z" fill="#123040"/>
+        <path d="M180 100 L180 250" stroke="#ffffff" stroke-width="3" opacity=".5" stroke-dasharray="6 6"/>
+        <g id="spots"></g>
+      </svg>
+      <div class="advice" id="advice" role="status" aria-live="polite"></div>
+      <p class="hint">オレンジの丸を押すと、場所ごとの原因と施術の例が表示されます。</p>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="worry">
+  <div class="wrap">
+    <h2>こんなお悩みはありませんか？</h2>
+    <ul class="worries">
+      <li>デスクワークで夕方になると肩が重い</li>
+      <li>朝起きると腰が痛くて、すぐに動けない</li>
+      <li>頭痛がよく起こり、薬に頼りがち</li>
+      <li>マッサージに行っても、すぐ元に戻る</li>
+      <li>産後から骨盤まわりが気になる</li>
+      <li>ゴルフやランニングのあと膝や腰が痛む</li>
+    </ul>
+    <p class="after">ひとつでも当てはまる方は、一度ご相談ください。痛みの出ている場所だけでなく、姿勢や生活習慣から原因を一緒に探します。</p>
+  </div>
+</section>
+
+<section class="band" id="flow" style="padding-top:0">
+  <div class="wrap">
+    <h2>施術の流れ（初回は約60分）</h2>
+    <div class="flow" id="flowlist"></div>
+  </div>
+</section>
+
+<section class="band" id="price" style="padding-top:0">
+  <div class="wrap">
+    <h2>料金</h2>
+    <div class="price">
+      <div class="plan hot"><h3>初回体験</h3><div class="yen">3,980円<s>7,700円</s></div><p>カウンセリング・検査・施術・セルフケア指導（約60分）。月5名さま限定です。</p></div>
+      <div class="plan"><h3>通常施術</h3><div class="yen">5,500円</div><p>2回目以降（約40分）。症状が落ち着くまでは週1回をおすすめしています。</p></div>
+      <div class="plan"><h3>回数券（5回）</h3><div class="yen">24,750円</div><p>1回あたり4,950円。有効期限は購入日から6ヶ月です。</p></div>
+    </div>
+    <p style="font-size:14px;color:var(--sub);margin-top:16px">表示価格はすべて税込です。現金・クレジットカード・QRコード決済が使えます。整体は健康保険の対象外です。</p>
+  </div>
+</section>
+
+<section class="band faq">
+  <div class="wrap">
+    <h2>よくあるご質問</h2>
+    <div id="faqs"></div>
+  </div>
+</section>
+
+<section class="band" id="access">
+  <div class="wrap access">
+    <div>
+      <h2>受付時間</h2>
+      <div class="hours"><table id="hours"></table></div>
+      <p style="font-size:14px;color:var(--sub)">△は土曜のみ17時まで。木曜・日曜・祝日は休みです。</p>
+    </div>
+    <div>
+      <h2>アクセス</h2>
+      <dl>
+        <dt>住所</dt><dd>架空県そよかぜ市本町3-1-8 本町ビル1階</dd>
+        <dt>最寄り駅</dt><dd>架空線「そよかぜ駅」東口から徒歩2分</dd>
+        <dt>電話</dt><dd>000-000-0000</dd>
+        <dt>駐車場</dt><dd>院の裏に2台分あり（無料）</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="band cta" id="cta">
+  <div class="wrap">
+    <div>
+      <h2>まずは初回体験からどうぞ</h2>
+      <p>施術中は電話に出られないことがあります。ウェブ予約なら24時間受け付けています。</p>
+    </div>
+    <button class="btn" id="book" type="button">ウェブで予約する</button>
+    <div class="msg" id="msg" role="status"></div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div>そよかぜ整体院 ／ 架空県そよかぜ市本町3-1-8 ／ 電話 000-000-0000</div>
+    <div>© そよかぜ整体院（サンプル）</div>
+  </div>
+</footer>
+
+<script>
+{
+const spots=[
+  ["首・肩",180,106,"長時間のスマホやパソコンで頭が前に出て、首から肩の筋肉に負担がかかっていることが多いです。","肩甲骨まわりをゆるめ、頭の位置を整える施術を行います。"],
+  ["背中",160,160,"猫背や浅い呼吸で、背骨まわりが固まっている状態です。","胸を開くストレッチと、背骨の動きを取り戻す施術を行います。"],
+  ["腰",200,226,"座りっぱなしで股関節が硬くなり、腰が代わりに頑張りすぎていることがよくあります。","股関節と骨盤のバランスを整え、腰への負担を減らします。"],
+  ["膝",205,330,"足首や股関節の動きの悪さが、膝にねじれを生んでいる場合があります。","足元から全身のつながりを見て、負担のかからない立ち方をお伝えします。"]
+];
+const g=document.getElementById("spots"),adv=document.getElementById("advice");
+g.innerHTML=spots.map(([n,x,y],i)=>`<g class="spot" tabindex="0" role="button" aria-pressed="false" aria-label="${n}" data-i="${i}"><circle class="pulse" cx="${x}" cy="${y}" r="20"/><circle cx="${x}" cy="${y}" r="9"/></g>`).join("")+spots.map(([n,x,y])=>`<text x="${x+(x<180?-28:28)}" y="${y+5}" text-anchor="${x<180?"end":"start"}" font-size="15" font-weight="700" style="fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px">${n}</text>`).join("");
+const pick=i=>{
+  g.querySelectorAll(".spot").forEach(s=>s.setAttribute("aria-pressed",s.dataset.i==i));
+  const [n,,,c,a]=spots[i];
+  adv.innerHTML=`<b>${n}がつらい方へ</b><br>${c}<br>${a}`;
+};
+g.addEventListener("click",e=>{const s=e.target.closest(".spot");if(s)pick(s.dataset.i)});
+g.addEventListener("keydown",e=>{const s=e.target.closest(".spot");if(s&&(e.key==="Enter"||e.key===" ")){e.preventDefault();pick(s.dataset.i)}});
+pick(0);
+
+const flow=[["カウンセリング","いつから、どんなときに痛むのかを詳しくお聞きします。"],["姿勢・動きの検査","立ち姿や体の動きを一緒に確認し、原因をお伝えします。"],["施術","強く押したり、ボキッと鳴らしたりしない、やさしい施術です。"],["セルフケア指導","ご自宅で1日3分でできるストレッチをお伝えします。"]];
+document.getElementById("flowlist").innerHTML=flow.map(([h,p],i)=>`<div class="step"><i>${i+1}</i><h3>${h}</h3><p>${p}</p></div>`).join("");
+
+const faqs=[["どんな服装で行けばいいですか？","動きやすい服装がおすすめです。お着替え（Tシャツ・ハーフパンツ）も無料でお貸ししています。"],["施術は痛くないですか？","強い力は使わないので、施術中に眠ってしまう方も多いです。力加減はいつでもお申し付けください。"],["何回くらい通えばいいですか？","症状によりますが、目安は最初の1ヶ月に週1回、その後は月1〜2回です。初回に通院の計画をご説明します。"],["子ども連れでも大丈夫ですか？","はい。ベビーカーのまま入れる院内です。ご予約時にお知らせください。"]];
+document.getElementById("faqs").innerHTML=faqs.map(([q,a],i)=>`<details${i===0?" open":""}><summary>${q}</summary><p>${a}</p></details>`).join("");
+
+const days=["月","火","水","木","金","土","日"];
+const rows=[["9:00〜12:00",[1,1,1,0,1,1,0]],["14:00〜20:00",[1,1,1,0,1,2,0]]];
+document.getElementById("hours").innerHTML=`<tr><th>時間</th>${days.map(d=>`<th>${d}</th>`).join("")}</tr>`+rows.map(([t,o])=>`<tr><td>${t}</td>${o.map(v=>v===1?`<td class="o">○</td>`:v===2?`<td class="o">△</td>`:`<td class="x">休</td>`).join("")}</tr>`).join("");
+
+document.getElementById("book").addEventListener("click",()=>{const m=document.getElementById("msg");m.textContent="ここに予約システム（例：LINE予約やネット予約サービス）へのリンクが入ります。※サンプルサイトのため、実際の予約はできません。";m.classList.add("on")});
+}
+</script>
+</body>
+</html>

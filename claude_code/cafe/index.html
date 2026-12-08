@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>喫茶こもれび</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@700&family=Zen+Maru+Gothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, warm neighbourhood cafe
+   IDEA a hand-painted shop sign and a paper menu card on the counter
+   PICTURE illustrated storefront under a tree, steam rising from a cup in the window
+   COLOUR espresso brown ground, caramel accent, leaf green support, warm white paper
+   TYPE Kaisei Decol for names + Zen Maru Gothic for text
+   LAYOUT laptop: name over full-width scene; phone: name, scene, buttons stacked */
+:root{color-scheme:light dark;--bg:light-dark(#fffaf2,#1a120d);--ink:light-dark(#2b1d16,#f4e9dc);--sub:light-dark(#6b5546,#c9b6a3);--card:light-dark(#ffffff,#24190f);--line:light-dark(#ead9c6,#3a2a1e);--brown:#2b1d16;--cara:#d9893b;--leaf:#5f8a4a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Zen Maru Gothic",system-ui,sans-serif;overflow-x:clip}
+img,svg{max-width:100%}
+a{color:inherit}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1120px;margin:0 auto}
+h1,h2,h3{font-family:"Kaisei Decol",serif;line-height:1.15;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:24px}
+h3{font-size:20px}
+nav{position:sticky;top:0;z-index:10;background:var(--brown);color:#fdf3e6;display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:12px max(5vw,16px)}
+nav b{font-family:"Kaisei Decol",serif;font-size:20px;margin-right:auto}
+nav a{text-decoration:none;font-size:15px;padding:6px 0}
+nav a:hover{color:var(--cara)}
+.hero{background:var(--brown);color:#fdf3e6;padding:clamp(28px,4vw,48px) max(5vw,16px) 0}
+.hero .wrap{display:grid;gap:20px}
+.hero h1{font-size:clamp(44px,7vw,76px)}
+.hero p{margin:0;max-width:34em;color:#e9d8c4;font-size:17px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--cara);color:#2b1d16;font-weight:700;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--cara);outline-offset:3px}
+.scene{display:block;width:100%;height:clamp(260px,38vw,440px);margin-top:12px}
+.steam{animation:rise 3.6s ease-in-out infinite;transform-origin:center}
+.steam:nth-of-type(2){animation-delay:1.2s}
+@keyframes rise{0%{opacity:0;transform:translateY(8px)}40%{opacity:.9}100%{opacity:0;transform:translateY(-22px)}}
+@media(prefers-reduced-motion:reduce){.steam{animation:none;opacity:.8}html{scroll-behavior:auto}}
+.about{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(24px,4vw,56px);align-items:center}
+.about p{margin:0 0 14px;font-size:17px}
+.points{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.points li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.points b{display:block;font-size:18px;margin-bottom:2px}
+.menu{background:light-dark(#f3e6d4,#22170f)}
+.menucard{background:var(--card);border-radius:20px;padding:clamp(20px,4vw,44px);box-shadow:0 2px 0 var(--line);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px 48px}
+.cat{font-family:"Kaisei Decol",serif;font-size:22px;color:var(--cara);margin:18px 0 6px;grid-column:1/-1;border-bottom:2px dotted var(--line);padding-bottom:6px}
+.cat:first-child{margin-top:0}
+.item{display:flex;align-items:baseline;gap:8px;padding:6px 0}
+.item span{flex:1;border-bottom:1px dotted var(--line);transform:translateY(-4px)}
+.item i{font-style:normal;color:var(--sub);font-size:14px;display:block}
+.item em{font-style:normal;white-space:nowrap;font-weight:700}
+.note{font-size:14px;color:var(--sub);margin-top:16px}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(24px,4vw,48px)}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{width:6.5em;font-weight:700;white-space:nowrap}
+.map{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.map svg{display:block;width:100%;height:auto}
+.map p{margin:0;padding:14px 18px;font-size:15px;color:var(--sub)}
+form{display:grid;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,32px)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px}
+label{display:grid;gap:6px;font-weight:700;font-size:15px}
+input,select{font:inherit;font-size:16px;min-height:48px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.done{display:none;background:color-mix(in srgb,var(--leaf) 18%,var(--card));border-radius:12px;padding:14px 16px}
+.done.on{display:block}
+footer{background:var(--brown);color:#e9d8c4;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+footer b{font-family:"Kaisei Decol",serif;font-size:22px;color:#fdf3e6}
+.sample{background:#fff3c4;color:#4a3b00;text-align:center;font-size:13px;padding:6px 16px}
+</style>
+</head>
+<body>
+<div class="sample">これはホームページ制作のサンプル作品です。店舗・メニュー・住所はすべて架空のものです。</div>
+<nav aria-label="メニュー">
+  <b>喫茶こもれび</b>
+  <a href="#about">お店について</a>
+  <a href="#menu">メニュー</a>
+  <a href="#info">営業時間・アクセス</a>
+  <a href="#reserve">席の予約</a>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>喫茶こもれび</h1>
+    <p>駅から歩いて4分、大きなケヤキの下の小さな喫茶店。自家焙煎のコーヒーと、毎朝焼くパン、季節のケーキでお待ちしています。</p>
+    <div class="btns">
+      <a class="btn" href="#menu">メニューを見る</a>
+      <a class="btn ghost" href="#reserve">席を予約する</a>
+    </div>
+  </div>
+  <svg class="scene" viewBox="0 0 1200 440" preserveAspectRatio="xMidYMax slice" role="img" aria-label="ケヤキの木の下にある喫茶店の外観イラスト">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a281d"/><stop offset="1" stop-color="#5a3c2a"/></linearGradient>
+      <linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd892"/><stop offset="1" stop-color="#f0a650"/></linearGradient>
+      <g id="leaf"><circle r="58" fill="#4f7a3c"/><circle r="40" cx="-14" cy="-16" fill="#6c9a52"/></g>
+    </defs>
+    <rect width="1200" height="440" fill="url(#sky)"/>
+    <g opacity=".35" fill="#6d4a35"><rect x="0" y="250" width="160" height="190"/><rect x="140" y="210" width="120" height="230"/><rect x="980" y="230" width="110" height="210"/><rect x="1070" y="190" width="140" height="250"/></g>
+    <rect y="402" width="1200" height="38" fill="#24170f"/>
+    <!-- tree -->
+    <path d="M300 410 C305 330 290 260 310 200 L338 200 C352 260 336 330 346 410Z" fill="#4a2f20"/>
+    <path d="M318 410 C322 330 312 270 326 200 L338 200 C350 260 336 330 346 410Z" fill="#3a2418"/>
+    <g id="crown"></g>
+    <!-- building -->
+    <rect x="460" y="150" width="520" height="260" fill="#f3e3cc"/>
+    <rect x="460" y="150" width="30" height="260" fill="#e2ccaf"/>
+    <path d="M440 150 L1000 150 L980 112 L460 112Z" fill="#2b1d16"/>
+    <rect x="610" y="122" width="220" height="44" rx="6" fill="#2b1d16"/>
+    <text x="720" y="152" text-anchor="middle" font-family="Kaisei Decol,serif" font-size="24" fill="#f4c27d">喫茶 こもれび</text>
+    <!-- awning -->
+    <g id="awning"></g>
+    <!-- window -->
+    <rect x="520" y="238" width="250" height="140" rx="6" fill="url(#win)"/>
+    <rect x="520" y="238" width="250" height="140" rx="6" fill="none" stroke="#2b1d16" stroke-width="8"/>
+    <line x1="645" y1="238" x2="645" y2="378" stroke="#2b1d16" stroke-width="6"/>
+    <!-- cup in window -->
+    <path d="M565 330 h56 v18 a24 24 0 0 1 -24 24 h-8 a24 24 0 0 1 -24 -24z" fill="#fffaf2"/>
+    <path d="M621 336 a12 12 0 0 1 0 24" fill="none" stroke="#fffaf2" stroke-width="6"/>
+    <path class="steam" d="M582 318 c-8 -10 8 -18 0 -30" fill="none" stroke="#fffaf2" stroke-width="5" stroke-linecap="round"/>
+    <path class="steam" d="M602 318 c-8 -10 8 -18 0 -30" fill="none" stroke="#fffaf2" stroke-width="5" stroke-linecap="round"/>
+    <!-- bread -->
+    <ellipse cx="700" cy="355" rx="40" ry="18" fill="#c47a35"/><path d="M672 350 q6 -8 12 0 M692 346 q6 -8 12 0 M712 350 q6 -8 12 0" stroke="#8a4f1f" stroke-width="4" fill="none"/>
+    <!-- door -->
+    <rect x="820" y="230" width="110" height="172" rx="6" fill="#5f3b26"/>
+    <rect x="836" y="248" width="78" height="70" rx="4" fill="url(#win)"/>
+    <circle cx="912" cy="330" r="6" fill="#f4c27d"/>
+    <!-- sign board -->
+    <path d="M1010 402 l18 -90 h70 l18 90" fill="none" stroke="#2b1d16" stroke-width="6"/>
+    <rect x="1016" y="316" width="94" height="66" rx="4" fill="#2f3b2a"/>
+    <text x="1063" y="343" text-anchor="middle" font-family="Zen Maru Gothic,sans-serif" font-size="15" fill="#fdf3e6">本日の</text>
+    <text x="1063" y="366" text-anchor="middle" font-family="Zen Maru Gothic,sans-serif" font-size="15" fill="#f4c27d">ケーキあり</text>
+    <!-- plants -->
+    <g id="pots"></g>
+  </svg>
+</header>
+
+<section class="band" id="about">
+  <div class="wrap about">
+    <div>
+      <h2>ゆっくりしていってください</h2>
+      <p>こもれびは、店主がひとりで営む12席の喫茶店です。豆は毎週店内で焙煎し、一杯ずつネルドリップで淹れています。</p>
+      <p>電源とWi-Fiのある窓際の席は、お仕事や読書にもどうぞ。お子さま用の椅子もご用意しています。</p>
+    </div>
+    <ul class="points">
+      <li><b>自家焙煎コーヒー</b>浅煎りから深煎りまで常時5種類。豆の量り売りもしています。</li>
+      <li><b>朝7時半から営業</b>出勤前に、焼きたてのトーストとコーヒーのモーニングを。</li>
+      <li><b>テイクアウトOK</b>コーヒー、パン、焼き菓子はお持ち帰りできます。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band menu" id="menu">
+  <div class="wrap">
+    <h2>メニュー</h2>
+    <div class="menucard" id="menulist"></div>
+    <p class="note">価格はすべて税込です。モーニングは11時まで。</p>
+  </div>
+</section>
+
+<section class="band" id="info">
+  <div class="wrap info">
+    <div>
+      <h2>営業時間・アクセス</h2>
+      <table>
+        <tr><th>営業時間</th><td>7:30〜18:00（ラストオーダー 17:30）</td></tr>
+        <tr><th>定休日</th><td>毎週水曜日、第3木曜日</td></tr>
+        <tr><th>住所</th><td>〒000-0000 架空県こもれび市けやき町1-2-3</td></tr>
+        <tr><th>電話</th><td>000-000-0000</td></tr>
+        <tr><th>席数</th><td>12席（カウンター4・テーブル8）、全席禁煙</td></tr>
+        <tr><th>お支払い</th><td>現金、クレジットカード、QRコード決済</td></tr>
+      </table>
+    </div>
+    <div class="map">
+      <svg viewBox="0 0 480 300" role="img" aria-label="駅からお店までの道順の略図">
+        <rect width="480" height="300" style="fill:light-dark(#f3ead9,#2a1d14)"/>
+        <rect x="0" y="130" width="480" height="40" style="fill:light-dark(#ffffff,#3a2a1e)"/>
+        <rect x="300" y="0" width="34" height="300" style="fill:light-dark(#ffffff,#3a2a1e)"/>
+        <rect x="24" y="70" width="120" height="50" rx="8" fill="#2b1d16"/>
+        <text x="84" y="101" text-anchor="middle" font-size="17" fill="#fdf3e6" font-family="Zen Maru Gothic,sans-serif">こもれび駅</text>
+        <path d="M84 150 H317 V230" fill="none" stroke="#d9893b" stroke-width="6" stroke-dasharray="2 12" stroke-linecap="round"/>
+        <circle cx="390" cy="230" r="40" fill="#5f8a4a"/>
+        <rect x="350" y="236" width="80" height="44" rx="6" fill="#d9893b"/>
+        <text x="390" y="264" text-anchor="middle" font-size="15" font-weight="700" fill="#2b1d16" font-family="Zen Maru Gothic,sans-serif">こもれび</text>
+        <text x="200" y="196" text-anchor="middle" font-size="14" style="fill:light-dark(#6b5546,#c9b6a3)" font-family="Zen Maru Gothic,sans-serif">駅前通り 徒歩3分</text>
+      </svg>
+      <p>こもれび駅の北口を出て、駅前通りを東へ。2つ目の角を右に曲がってすぐ、大きなケヤキが目印です。</p>
+    </div>
+  </div>
+</section>
+
+<section class="band menu" id="reserve">
+  <div class="wrap info">
+    <div>
+      <h2>席のご予約</h2>
+      <p>4名以上でのご来店や、お誕生日ケーキのご注文は、前日までにご予約ください。2名までのご来店はご予約なしでどうぞ。</p>
+    </div>
+    <form id="form" novalidate>
+      <div class="row">
+        <label for="r-date">日付<input id="r-date" type="date" required></label>
+        <label for="r-time">時間<select id="r-time"></select></label>
+      </div>
+      <div class="row">
+        <label for="r-num">人数<select id="r-num"><option>2名</option><option selected>4名</option><option>6名</option><option>8名（貸切相談）</option></select></label>
+        <label for="r-name">お名前<input id="r-name" autocomplete="name" placeholder="例：山田 花子" required></label>
+      </div>
+      <button class="btn" type="submit">予約内容を確認する</button>
+      <div class="done" id="done" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div><b>喫茶こもれび</b><br>架空県こもれび市けやき町1-2-3 ／ 電話 000-000-0000</div>
+    <div>営業 7:30〜18:00 ／ 水曜・第3木曜定休<br>© 喫茶こもれび（サンプル）</div>
+  </div>
+</footer>
+
+<script>
+{
+const menu=[
+  ["コーヒー",[["こもれびブレンド","中深煎り、いちばん人気",500],["浅煎りシングルオリジン","エチオピア、華やかな香り",600],["深煎りフレンチ","苦味とコクをしっかり",550],["カフェオレ","温・冷どちらも",580]]],
+  ["モーニング（〜11時）",[["トーストセット","厚切りトースト、ゆで卵、ドリンク",650],["ホットサンドセット","ハムとチーズ、ドリンク",780]]],
+  ["フード",[["自家製ナポリタン","サラダ付き",950],["たまごサンド","ふわふわの厚焼き卵",780]]],
+  ["スイーツ",[["固めのプリン","昔ながらの焼きプリン",480],["季節のケーキ","日替わり、黒板をご覧ください",550],["バスクチーズケーキ","",520]]]
+];
+const yen=n=>n.toLocaleString("ja-JP")+"円";
+document.getElementById("menulist").innerHTML=menu.map(([c,items])=>`<div class="cat">${c}</div>`+items.map(([n,d,p])=>`<div class="item"><div>${n}${d?`<i>${d}</i>`:""}</div><span></span><em>${yen(p)}</em></div>`).join("")).join("");
+
+const svgNS="http://www.w3.org/2000/svg";
+const crown=document.getElementById("crown");
+[[290,170,1.3],[360,150,1.2],[250,220,1],[400,210,1.1],[320,110,1],[230,160,.9],[420,150,.9]].forEach(([x,y,s])=>{const u=document.createElementNS(svgNS,"use");u.setAttribute("href","#leaf");u.setAttribute("transform",`translate(${x} ${y}) scale(${s})`);crown.appendChild(u)});
+const aw=document.getElementById("awning");
+for(let i=0;i<10;i++){const p=document.createElementNS(svgNS,"path");const x=500+i*44;p.setAttribute("d",`M${x} 190 h44 v30 a22 22 0 0 1 -44 0z`);p.setAttribute("fill",i%2?"#fdf3e6":"#d9893b");aw.appendChild(p)}
+const pots=document.getElementById("pots");
+[[490,402],[790,402]].forEach(([x,y])=>{pots.insertAdjacentHTML("beforeend",`<path d="M${x-16} ${y-30} h32 l-4 30 h-24z" fill="#a85b2c"/><circle cx="${x}" cy="${y-44}" r="20" fill="#5f8a4a"/><circle cx="${x-10}" cy="${y-52}" r="12" fill="#7aa85f"/>`)});
+
+const t=document.getElementById("r-time");
+for(let h=8;h<=17;h++)for(const m of ["00","30"]){if(h===17&&m==="30")continue;t.insertAdjacentHTML("beforeend",`<option>${h}:${m}</option>`)}
+t.value="13:00";
+const d=new Date();d.setDate(d.getDate()+1);
+const p2=n=>String(n).padStart(2,"0");
+document.getElementById("r-date").value=`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`;
+
+document.getElementById("form").addEventListener("submit",e=>{
+  e.preventDefault();
+  const name=document.getElementById("r-name").value.trim();
+  const out=document.getElementById("done");
+  if(!name){out.textContent="お名前を入力してください。";out.classList.add("on");return}
+  const [y,mo,da]=document.getElementById("r-date").value.split("-").map(Number);
+  const day=new Date(y,mo-1,da);
+  const wd="日月火水木金土"[day.getDay()];
+  out.textContent=`${name}様、${mo}月${da}日（${wd}）${t.value}、${document.getElementById("r-num").value}で承りました。※サンプルサイトのため、実際には送信されません。`+(wd==="水"?" なお水曜日は定休日です。":"");
+  out.classList.add("on");
+});
+}
+</script>
+</body>
+</html>

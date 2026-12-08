@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>喫茶こもれび 写真版</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@700&family=Zen+Maru+Gothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, warm neighbourhood cafe, the real thing a shop owner would publish
+   IDEA a cafe's own photo booklet: big window-seat photo, then a menu card with pictures
+   PICTURE full-bleed window-table photo with the shop name set quietly in its lower corner
+   COLOUR warm white paper, espresso ink, caramel accent, leaf green from the photos
+   TYPE Kaisei Decol for names + Zen Maru Gothic for text
+   LAYOUT laptop: photo across the full width, name bottom-left; phone: photo, name, buttons below it */
+:root{color-scheme:light dark;--bg:light-dark(#fffaf3,#17110c);--ink:light-dark(#2b1d16,#f4e9dc);--sub:light-dark(#6b5546,#c9b6a3);--card:light-dark(#ffffff,#221810);--line:light-dark(#ead9c6,#3a2a1e);--tone:light-dark(#f3e6d4,#1f160f);--cara:#d9893b;--dark:#2b1d16}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Zen Maru Gothic",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+.band{padding:clamp(48px,6vw,96px) max(5vw,16px)}
+.wrap{max-width:1160px;margin:0 auto}
+h1,h2,h3{font-family:"Kaisei Decol",serif;line-height:1.15;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,42px);margin-bottom:18px}
+p{margin:0 0 14px}
+.sample{background:#fff3c4;color:#4a3b00;text-align:center;font-size:13px;padding:6px 16px}
+nav{position:sticky;top:0;z-index:10;background:var(--dark);color:#fdf3e6;display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px)}
+nav b{font-family:"Kaisei Decol",serif;font-size:20px;margin-right:auto}
+nav a{text-decoration:none;font-size:15px}
+nav a:hover{color:var(--cara)}
+.hero{position:relative;height:min(78svh,720px);min-height:420px;background:#2b1d16}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(30,18,10,.88) 0%,rgba(30,18,10,.5) 40%,rgba(30,18,10,0) 75%)}
+.hcopy{position:absolute;z-index:1;left:max(5vw,16px);right:max(5vw,16px);bottom:clamp(24px,5vw,56px);color:#fff;max-width:640px}
+.hcopy h1{font-size:clamp(44px,7vw,80px);text-shadow:0 2px 16px rgba(0,0,0,.35)}
+.hcopy p{font-size:17px;color:#f3e6d6;margin:10px 0 20px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--cara);color:#2b1d16;text-decoration:none;font:inherit;font-weight:700;border:0;cursor:pointer}
+.btn.ghost{background:rgba(255,255,255,.12);color:#fff;border:2px solid rgba(255,255,255,.8)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--cara);outline-offset:3px}
+.news{background:var(--dark);color:#f3e6d6;padding:12px max(5vw,16px);font-size:15px}
+.news .wrap{display:flex;flex-wrap:wrap;gap:4px 16px}
+.news b{color:var(--cara)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.split img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px}
+.split.rev>img{order:2}
+@media(max-width:760px){.split{grid-template-columns:1fr}.split.rev>img{order:0}}
+.feat{display:grid;gap:10px;margin:20px 0 0;padding:0;list-style:none}
+.feat li{display:flex;gap:12px;align-items:baseline}
+.feat li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--cara);transform:translateY(-2px)}
+.menu{background:var(--tone)}
+.picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,24px);margin-bottom:clamp(28px,4vw,48px)}
+@media(max-width:760px){.picks{grid-template-columns:1fr}}
+.pick{background:var(--card);border-radius:18px;overflow:hidden}
+.pick img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.pick div{padding:14px 18px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline}
+.pick h3{font-size:20px}
+.pick em{font-style:normal;font-weight:700;white-space:nowrap}
+.pick p{grid-column:1/-1;margin:0;font-size:14px;color:var(--sub)}
+.card{background:var(--card);border-radius:18px;padding:clamp(20px,4vw,40px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:4px 56px}
+.cat{font-family:"Kaisei Decol",serif;font-size:21px;color:var(--cara);margin:16px 0 4px;grid-column:1/-1;border-bottom:2px dotted var(--line);padding-bottom:6px}
+.cat:first-child{margin-top:0}
+.item{display:flex;align-items:baseline;gap:8px;padding:6px 0}
+.item span{flex:1;border-bottom:1px dotted var(--line);transform:translateY(-4px)}
+.item i{display:block;font-style:normal;font-size:14px;color:var(--sub)}
+.item em{font-style:normal;font-weight:700;white-space:nowrap}
+.note{font-size:14px;color:var(--sub);margin-top:14px}
+.gallery{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:repeat(2,minmax(0,clamp(150px,18vw,240px)));gap:10px}
+.gallery figure{margin:0;position:relative;overflow:hidden;border-radius:14px}
+.gallery figure:first-child{grid-row:span 2}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.gallery figure:hover img{transform:scale(1.04)}
+.gallery figcaption{position:absolute;left:10px;bottom:10px;background:rgba(43,29,22,.78);color:#fff;font-size:13px;padding:2px 10px;border-radius:999px}
+@media(max-width:760px){.gallery{grid-template-columns:1fr 1fr;grid-template-rows:auto}.gallery figure{aspect-ratio:1}.gallery figure:first-child{grid-column:span 2;grid-row:auto;aspect-ratio:16/10}}
+@media(prefers-reduced-motion:reduce){.gallery img{transition:none}html{scroll-behavior:auto}}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(24px,4vw,56px)}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{width:6.5em;white-space:nowrap}
+.today{display:inline-block;margin-top:14px;padding:6px 14px;border-radius:999px;font-weight:700;font-size:15px;background:var(--tone)}
+.today.open{background:#e3f0da;color:#2f5a1f}
+form{display:grid;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,32px)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:14px}
+label{display:grid;gap:6px;font-weight:700;font-size:15px}
+input,select{font:inherit;font-size:16px;min-height:48px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.done{display:none;background:var(--tone);border-radius:12px;padding:12px 14px;font-size:15px}
+.done.on{display:block}
+footer{background:var(--dark);color:#e9d8c4;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+footer b{font-family:"Kaisei Decol",serif;font-size:22px;color:#fdf3e6}
+footer a{color:#f4c27d}
+</style>
+</head>
+<body>
+<div class="sample">これはホームページ制作のサンプル作品です。店舗・メニュー・住所は架空で、写真は Unsplash の素材を使用しています。</div>
+<nav aria-label="メニュー">
+  <b>喫茶こもれび</b>
+  <a href="#about">お店について</a>
+  <a href="#menu">メニュー</a>
+  <a href="#gallery">店内</a>
+  <a href="#info">アクセス</a>
+  <a href="#reserve">予約</a>
+</nav>
+
+<header class="hero">
+  <img src="img/hero.jpg" alt="植物に囲まれた窓際のテーブル席。フレンチプレスとカップが置かれている" fetchpriority="high">
+  <div class="hcopy">
+    <h1>喫茶こもれび</h1>
+    <p>窓から木漏れ日が差しこむ、12席の小さな喫茶店。自家焙煎のコーヒーと焼きたてのパンでお待ちしています。</p>
+    <div class="btns">
+      <a class="btn" href="#menu">メニューを見る</a>
+      <a class="btn ghost" href="#reserve">席を予約する</a>
+    </div>
+  </div>
+</header>
+<div class="news"><div class="wrap"><b>お知らせ</b><span id="news"></span></div></div>
+
+<section class="band" id="about">
+  <div class="wrap split">
+    <img src="img/drip.jpg" alt="ドリップポットでコーヒーを淹れている様子" loading="lazy">
+    <div>
+      <h2>一杯ずつ、ていねいに</h2>
+      <p>豆は毎週、店の奥の焙煎機で焼いています。ご注文をいただいてから豆を挽き、一杯ずつハンドドリップでお淹れします。</p>
+      <p>窓際の席は電源とWi-Fiがあり、お仕事や読書にもどうぞ。ゆっくりしていってください。</p>
+      <ul class="feat">
+        <li>浅煎りから深煎りまで、常時5種類の豆をご用意</li>
+        <li>朝7時半から、焼きたてトーストのモーニング</li>
+        <li>コーヒー豆、パン、焼き菓子はお持ち帰りOK</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band menu" id="menu">
+  <div class="wrap">
+    <h2>メニュー</h2>
+    <div class="picks" id="picks"></div>
+    <div class="card" id="card"></div>
+    <p class="note">価格はすべて税込です。モーニングは11時まで。</p>
+  </div>
+</section>
+
+<section class="band" id="gallery">
+  <div class="wrap">
+    <h2>店内のようす</h2>
+    <div class="gallery">
+      <figure><img src="img/room.jpg" alt="テーブル席が並ぶ明るい店内" loading="lazy"><figcaption>テーブル席</figcaption></figure>
+      <figure><img src="img/counter.jpg" alt="照明が下がるカウンターとエスプレッソマシン" loading="lazy"><figcaption>カウンター</figcaption></figure>
+      <figure><img src="img/cheers.jpg" alt="ラテアートのカップで乾杯する手元" loading="lazy"><figcaption>カフェラテ</figcaption></figure>
+      <figure><img src="img/terrace.jpg" alt="通りに面したテラス席" loading="lazy"><figcaption>テラス席</figcaption></figure>
+      <figure><img src="img/bread.jpg" alt="焼きたてのライ麦パン" loading="lazy"><figcaption>毎朝焼くパン</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band menu" id="info">
+  <div class="wrap info">
+    <div>
+      <h2>営業時間・アクセス</h2>
+      <table>
+        <tr><th>営業時間</th><td>7:30〜18:00（ラストオーダー 17:30）</td></tr>
+        <tr><th>定休日</th><td>毎週水曜日</td></tr>
+        <tr><th>住所</th><td>架空県こもれび市けやき町1-2-3</td></tr>
+        <tr><th>アクセス</th><td>こもれび駅 北口から徒歩4分</td></tr>
+        <tr><th>電話</th><td>000-000-0000</td></tr>
+        <tr><th>席数</th><td>12席＋テラス4席、全席禁煙</td></tr>
+        <tr><th>お支払い</th><td>現金、クレジットカード、QRコード決済</td></tr>
+      </table>
+      <span class="today" id="today"></span>
+    </div>
+    <div id="reserve">
+      <h2>席のご予約</h2>
+      <p>4名以上でのご来店や、ホールケーキのご注文は前日までにどうぞ。</p>
+      <form id="form" novalidate>
+        <div class="row">
+          <label for="r-date">日付<input id="r-date" type="date"></label>
+          <label for="r-time">時間<select id="r-time"></select></label>
+        </div>
+        <div class="row">
+          <label for="r-num">人数<select id="r-num"><option>2名</option><option selected>4名</option><option>6名</option><option>8名（貸切のご相談）</option></select></label>
+          <label for="r-name">お名前<input id="r-name" autocomplete="name" placeholder="例：山田 花子"></label>
+        </div>
+        <button class="btn" type="submit">予約内容を確認する</button>
+        <div class="done" id="done" role="status"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div><b>喫茶こもれび</b><br>架空県こもれび市けやき町1-2-3 ／ 電話 000-000-0000</div>
+    <div>写真：<a href="https://unsplash.com/">Unsplash</a>（Unsplash License）<br>© 喫茶こもれび（サンプル）</div>
+  </div>
+</footer>
+
+<script>
+{
+const yen=n=>n.toLocaleString("ja-JP")+"円";
+const picks=[["img/latte.jpg","カフェラテ","自家焙煎のエスプレッソに、なめらかなミルク",580,"ラテアートの入ったカフェラテ"],["img/croissant.jpg","バタークロワッサン","朝いちばんに焼き上がる、店の名物",320,"粉砂糖のかかったクロワッサン"],["img/bread.jpg","ライ麦のパン","噛むほど香ばしい、ずっしり系",450,"ライ麦パン"]];
+document.getElementById("picks").innerHTML=picks.map(([s,n,d,p,a])=>`<article class="pick"><img src="${s}" alt="${a}" loading="lazy"><div><h3>${n}</h3><em>${yen(p)}</em><p>${d}</p></div></article>`).join("");
+const menu=[
+  ["コーヒー",[["こもれびブレンド","中深煎り、いちばん人気",500],["本日のシングルオリジン","浅煎り、黒板をご覧ください",600],["カフェラテ","温・冷どちらも",580],["カフェモカ","",620]]],
+  ["モーニング（〜11時）",[["トーストセット","厚切りトースト、ゆで卵、ドリンク",650],["クロワッサンセット","クロワッサン、サラダ、ドリンク",780]]],
+  ["フード・スイーツ",[["たまごサンド","ふわふわの厚焼き卵",780],["自家製ナポリタン","サラダ付き",950],["固めのプリン","昔ながらの焼きプリン",480],["季節のケーキ","日替わり",550]]]
+];
+document.getElementById("card").innerHTML=menu.map(([c,items])=>`<div class="cat">${c}</div>`+items.map(([n,d,p])=>`<div class="item"><div>${n}${d?`<i>${d}</i>`:""}</div><span></span><em>${yen(p)}</em></div>`).join("")).join("");
+
+const now=new Date();
+const wd="日月火水木金土";
+const nx=new Date(now);nx.setDate(nx.getDate()+((3-now.getDay()+7)%7||7));
+document.getElementById("news").textContent=`${now.getMonth()+1}月の季節のケーキは「りんごとシナモンのタルト」です。次の定休日は${nx.getMonth()+1}月${nx.getDate()}日（水）。`;
+const td=document.getElementById("today");
+const mins=now.getHours()*60+now.getMinutes();
+if(now.getDay()===3){td.textContent="本日は定休日です"}
+else if(mins>=450&&mins<1080){td.textContent="ただいま営業中（18:00まで）";td.classList.add("open")}
+else{td.textContent="本日の営業時間 7:30〜18:00"}
+
+const t=document.getElementById("r-time");
+for(let h=8;h<=17;h++)for(const m of ["00","30"]){if(h===17&&m==="30")continue;t.insertAdjacentHTML("beforeend",`<option>${h}:${m}</option>`)}
+t.value="13:00";
+const d=new Date();d.setDate(d.getDate()+1);if(d.getDay()===3)d.setDate(d.getDate()+1);
+const p2=n=>String(n).padStart(2,"0");
+const di=document.getElementById("r-date");
+di.value=`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`;
+document.getElementById("form").addEventListener("submit",e=>{
+  e.preventDefault();
+  const out=document.getElementById("done"),name=document.getElementById("r-name").value.trim();
+  out.classList.add("on");
+  if(!name){out.textContent="お名前を入力してください。";return}
+  const [y,mo,da]=di.value.split("-").map(Number);const w=wd[new Date(y,mo-1,da).getDay()];
+  if(w==="水"){out.textContent="水曜日は定休日です。別の日をお選びください。";return}
+  out.textContent=`${name}様、${mo}月${da}日（${w}）${t.value}、${document.getElementById("r-num").value}で承りました。※サンプルサイトのため、実際には送信されません。`;
+});
+}
+</script>
+</body>
+</html>

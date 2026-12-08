@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ひなたWeb制作</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;800&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, plain and trustworthy, a one-person studio selling to small shops
+   IDEA a printed price sheet with the work pinned on it: three real browser windows, then a clear rate card
+   PICTURE the three sample sites drawn as browser windows in a row, each in its own colours, clickable
+   COLOUR white, black ink, emerald block, pale pink block; night #04140d
+   TYPE Schibsted Grotesk 800 + Zen Kaku Gothic New
+   LAYOUT laptop: title across the top, windows full width beneath; phone: title, windows stacked, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0b0b0b,#eef7f2);--sub:light-dark(#555a57,#a8bcb2);--em:#00a86b;--pink:light-dark(#ffd6e0,#3b1f28);--soft:light-dark(#f2faf6,#0b2219);--line:light-dark(#e2e8e4,#1d3a2e);--card:light-dark(#ffffff,#081c14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding:clamp(44px,6vw,92px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:"Schibsted Grotesk","Zen Kaku Gothic New",sans-serif;font-weight:800;line-height:1.15;letter-spacing:-.02em;text-wrap:balance;margin:0;word-break:auto-phrase}
+h2{font-size:clamp(28px,4vw,42px);margin-bottom:10px}
+.lead{color:var(--sub);margin:0 0 28px;max-width:40em}
+nav{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:10px max(5vw,16px)}
+nav b{font-family:"Schibsted Grotesk","Zen Kaku Gothic New",sans-serif;font-size:19px;margin-right:auto}
+nav a{text-decoration:none;font-size:15px}
+nav .go{background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:6px;font-weight:700}
+.top{padding-bottom:0}
+.title{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:clamp(24px,4vw,44px)}
+.title h1{font-size:clamp(36px,5.4vw,60px)}
+.title p{margin:0;font-size:17px}
+.title .btns{grid-column:2;display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:760px){.title{grid-template-columns:1fr}.title .btns{grid-column:1}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:8px;background:var(--em);color:#fff;font:inherit;font-weight:700;text-decoration:none;border:0;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--em);outline-offset:3px}
+.works{background:var(--em);padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.grid3{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px)}
+@media(max-width:860px){.grid3{grid-template-columns:1fr}}
+.win{display:block;text-decoration:none;background:#fff;color:#111;border-radius:12px;overflow:hidden;box-shadow:0 10px 0 rgba(0,0,0,.18);transition:transform .25s}
+.win:hover{transform:translateY(-6px)}
+@media(prefers-reduced-motion:reduce){.win{transition:none}.win:hover{transform:none}html{scroll-behavior:auto}}
+.bar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#eceff0}
+.bar i{width:10px;height:10px;border-radius:50%;background:#c9cfd1}
+.bar span{flex:1;margin-left:8px;background:#fff;border-radius:6px;font-size:12px;padding:2px 10px;color:#555;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shot{display:block;width:100%;aspect-ratio:16/10}
+.cap{padding:14px 16px 16px}
+.cap b{display:block;font-size:18px}
+.cap small{display:block;color:#555;font-size:14px;line-height:1.6}
+.cap em{font-style:normal;display:inline-block;margin-top:8px;font-weight:700;color:#00794d;font-size:14px}
+.points{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:0;border-top:2px solid var(--ink)}
+.points div{padding:20px 20px 20px 0;border-bottom:1px solid var(--line)}
+.points h3{font-size:19px;margin-bottom:6px}
+.points p{margin:0;color:var(--sub);font-size:15px}
+.price{background:var(--pink)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.plan{background:var(--card);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:10px;border:2px solid transparent}
+.plan.rec{border-color:var(--em)}
+.plan .tag{align-self:flex-start;background:var(--em);color:#fff;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px}
+.plan h3{font-size:21px}
+.yen{font-family:"Schibsted Grotesk",sans-serif;font-weight:800;font-size:clamp(34px,4vw,44px);line-height:1;white-space:nowrap}
+.yen small{font-size:15px;font-weight:500;margin-left:4px;font-family:"Zen Kaku Gothic New",sans-serif}
+.plan ul{margin:0;padding-left:1.2em;font-size:15px}
+.plan .meta{margin-top:auto;font-size:14px;color:var(--sub);border-top:1px solid var(--line);padding-top:10px}
+.opts{margin-top:24px;background:var(--card);border-radius:14px;padding:8px 20px;overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:12px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right;white-space:nowrap;font-weight:700}
+.calc{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:760px){.calc{grid-template-columns:1fr}}
+fieldset{border:0;margin:0 0 18px;padding:0}
+legend{font-weight:900;margin-bottom:8px}
+.choice{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;margin-bottom:8px;cursor:pointer;background:var(--card)}
+.choice:has(input:checked){border-color:var(--em);background:color-mix(in srgb,var(--em) 10%,var(--card))}
+.choice input{width:20px;height:20px;accent-color:var(--em);flex:none}
+.choice span{flex:1}
+.choice b{white-space:nowrap}
+.result{position:sticky;top:84px;background:var(--ink);color:var(--bg);border-radius:14px;padding:24px}
+.result .big{font-family:"Schibsted Grotesk",sans-serif;font-weight:800;font-size:clamp(40px,6vw,60px);line-height:1;white-space:nowrap;margin:6px 0 14px}
+.result ul{list-style:none;margin:0 0 14px;padding:0;font-size:14px}
+.result li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid color-mix(in srgb,var(--bg) 25%,transparent)}
+.result li b{white-space:nowrap}
+.result p{margin:0;font-size:13px;opacity:.8}
+.copy{margin-top:12px;background:var(--em);color:#fff}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px}
+.step{background:var(--soft);border-radius:12px;padding:18px}
+.step b{display:block;font-family:"Schibsted Grotesk",sans-serif;font-size:28px;color:var(--em);line-height:1}
+.step h3{font-size:17px;margin:8px 0 4px}
+.step p{margin:0;font-size:14px;color:var(--sub)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:16px 0;font-weight:700;min-height:44px}
+details p{margin:0 0 16px;color:var(--sub)}
+.contact{background:var(--soft)}
+.contact .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(24px,4vw,56px)}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:700;font-size:15px}
+input,select,textarea{font:inherit;font-size:16px;min-height:48px;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+textarea{min-height:120px;resize:vertical}
+.msg{display:none;background:var(--card);border-left:4px solid var(--em);padding:12px 14px;border-radius:6px}
+.msg.on{display:block}
+footer{font-size:14px;color:var(--sub)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.sample{background:#fff3c4;color:#4a3b00;text-align:center;font-size:13px;padding:6px 16px}
+</style>
+</head>
+<body>
+<div class="sample">屋号・料金・連絡先は例です。ご自身の内容に書き換えてお使いください。</div>
+<nav aria-label="メニュー">
+  <b>ひなたWeb制作</b>
+  <a href="#works">制作例</a>
+  <a href="#price">料金</a>
+  <a href="#calc">お見積り</a>
+  <a href="#flow">流れ</a>
+  <a class="go" href="#contact">相談する</a>
+</nav>
+
+<section class="band top">
+  <div class="wrap title">
+    <h1>小さなお店のホームページを、1週間から。</h1>
+    <p>カフェ、美容室、整体院など、個人のお店のホームページを作っています。スマホで見やすく、予約やお問い合わせにつながるサイトを、わかりやすい料金でお届けします。</p>
+    <div class="btns">
+      <a class="btn" href="#calc">料金をシミュレーション</a>
+      <a class="btn alt" href="#works">制作例を見る</a>
+    </div>
+  </div>
+</section>
+
+<section class="works" id="works" aria-label="制作例">
+  <div class="grid3" id="wins"></div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>はじめてでも安心して頼める3つの約束</h2>
+    <p class="lead">「ちゃんと完成するの？」という不安がないように、進め方を決めています。</p>
+    <div class="points">
+      <div><h3>デザインを見てから正式依頼</h3><p>無料でデザイン案を1つお作りします。気に入っていただけたら正式にご依頼ください。</p></div>
+      <div><h3>修正は2回まで無料</h3><p>公開前の文章や色、写真の差し替えは、2回まで追加料金なしで対応します。</p></div>
+      <div><h3>公開後1ヶ月はサポート無料</h3><p>「ここを少し変えたい」「更新の仕方がわからない」といったご相談に、無料でお応えします。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band price" id="price">
+  <div class="wrap">
+    <h2>料金プラン</h2>
+    <p class="lead">すべてスマホ対応、お問い合わせフォーム付きです。表示価格は税込です。</p>
+    <div class="plans" id="plans"></div>
+    <div class="opts">
+      <table>
+        <thead><tr><th>オプション</th><th>内容</th><th style="text-align:right">料金</th></tr></thead>
+        <tbody id="opts"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="calc">
+  <div class="wrap">
+    <h2>お見積りシミュレーション</h2>
+    <p class="lead">プランとオプションを選ぶと、目安の金額がすぐにわかります。</p>
+    <div class="calc">
+      <div>
+        <fieldset><legend>プラン</legend><div id="cplans"></div></fieldset>
+        <fieldset><legend>オプション</legend><div id="copts"></div></fieldset>
+        <fieldset><legend>キャンペーン</legend>
+          <label class="choice"><input type="checkbox" id="monitor" checked><span>モニター価格（制作例として掲載OKの方、先着3名さま）</span><b>20%オフ</b></label>
+        </fieldset>
+      </div>
+      <div class="result" aria-live="polite">
+        <div>お見積り目安（税込）</div>
+        <div class="big" id="total">—</div>
+        <ul id="lines"></ul>
+        <p id="month"></p>
+        <button class="btn copy" id="copy" type="button">見積り内容をコピー</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="flow" style="padding-top:0">
+  <div class="wrap">
+    <h2>公開までの流れ</h2>
+    <p class="lead">1ページプランなら最短1週間、スタンダードプランは2〜3週間が目安です。</p>
+    <div class="flow" id="steps"></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>よくあるご質問</h2>
+    <div id="faq"></div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>まずはお気軽にご相談ください</h2>
+      <p>「まだ何も決まっていない」という段階でも大丈夫です。お店の雰囲気や、ホームページでやりたいことをお聞かせください。2営業日以内にお返事します。</p>
+      <p style="color:var(--sub);font-size:15px">メール：example@example.com<br>受付：平日 10:00〜18:00</p>
+    </div>
+    <form id="form" novalidate>
+      <label for="c-name">お名前・店名<input id="c-name" autocomplete="name" placeholder="例：喫茶こもれび 山田"></label>
+      <label for="c-mail">メールアドレス<input id="c-mail" type="email" autocomplete="email" placeholder="例：shop@example.com"></label>
+      <label for="c-plan">気になるプラン<select id="c-plan"></select></label>
+      <label for="c-body">ご相談内容<textarea id="c-body" placeholder="例：小さな雑貨店です。営業時間と地図、商品写真をのせたいです。"></textarea></label>
+      <button class="btn" type="submit">送信内容を確認する</button>
+      <div class="msg" id="msg" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div>ひなたWeb制作 ／ 個人のお店のホームページ制作</div>
+    <div>© ひなたWeb制作</div>
+  </div>
+</footer>
+
+<script>
+{
+const yen=n=>n.toLocaleString("ja-JP")+"円";
+const works=[
+  ["喫茶こもれび","カフェ・喫茶店","メニュー、営業時間、地図、席の予約フォーム","https://claude.ai/artifact/AbVu5tKXrHpBnqt6ofwWos","komorebi-cafe.example",
+   `<rect width="320" height="200" fill="#2b1d16"/><text x="22" y="48" font-size="26" font-weight="700" fill="#fdf3e6" font-family="serif">喫茶こもれび</text><rect x="22" y="62" width="150" height="6" rx="3" fill="#7a6252"/><rect x="22" y="76" width="120" height="6" rx="3" fill="#7a6252"/><rect x="22" y="92" width="64" height="18" rx="9" fill="#d9893b"/><circle cx="96" cy="160" r="36" fill="#5f8a4a"/><circle cx="120" cy="140" r="28" fill="#6c9a52"/><rect x="150" y="110" width="140" height="90" fill="#f3e3cc"/><rect x="146" y="102" width="148" height="12" fill="#1a110c"/><rect x="164" y="138" width="60" height="44" fill="#f0a650"/><rect x="240" y="136" width="34" height="64" fill="#5f3b26"/>`],
+  ["hair salon Lumi","美容室・サロン","メニューのタブ切替、スタッフ紹介、料金がわかる予約フォーム","https://claude.ai/artifact/68T9rq3CUqWmny6xTGTp4i","lumi-hair.example",
+   `<rect width="320" height="200" fill="#ffffff"/><rect width="168" height="200" fill="#f6d9dc"/><path d="M84 40 C120 26 150 50 146 80 C132 64 112 64 104 74 C98 110 100 140 110 170 C80 196 40 186 34 150 C30 110 50 60 84 40Z" fill="#2e1a33"/><path d="M104 74 C130 66 150 84 148 104 C150 114 140 122 128 124 C116 126 108 116 104 100Z" fill="#efcabb"/><text x="184" y="74" font-size="13" fill="#b8924a" font-family="serif">hair salon</text><text x="184" y="108" font-size="34" font-weight="800" fill="#2e1a33" font-family="serif">Lumi</text><rect x="184" y="122" width="110" height="5" rx="2" fill="#d8c9da"/><rect x="184" y="134" width="90" height="5" rx="2" fill="#d8c9da"/><rect x="184" y="150" width="96" height="22" fill="#2e1a33"/>`],
+  ["そよかぜ整体院","整体院・治療院","お悩み別の説明、料金プラン、よくある質問、受付時間表","https://claude.ai/artifact/EtM1CRA8SCAr8a5TQTWAfh","soyokaze-seitai.example",
+   `<rect width="320" height="200" fill="#dff1fb"/><text x="20" y="54" font-size="15" font-weight="800" fill="#123040" font-family="sans-serif">つらい肩こり・腰痛、</text><text x="20" y="80" font-size="15" font-weight="800" fill="#123040" font-family="sans-serif">我慢していませんか？</text><rect x="20" y="96" width="140" height="6" rx="3" fill="#9fc3d6"/><rect x="20" y="110" width="120" height="6" rx="3" fill="#9fc3d6"/><rect x="20" y="130" width="100" height="24" rx="12" fill="#f2873a"/><rect x="200" y="24" width="104" height="160" rx="14" fill="#fff"/><circle cx="252" cy="58" r="14" fill="#f6d2bd"/><path d="M252 76 C232 76 226 84 224 100 L222 140 L282 140 L280 100 C278 84 272 76 252 76Z" fill="#2b8fc7"/><path d="M232 140 L230 176 L248 176 L252 152 L256 176 L274 176 L272 140Z" fill="#123040"/><circle cx="252" cy="84" r="6" fill="#f2873a"/><circle cx="262" cy="118" r="6" fill="#f2873a"/>`]
+];
+document.getElementById("wins").innerHTML=works.map(([n,k,d,u,dom,svg])=>`<a class="win" href="${u}" target="_blank" rel="noopener"><div class="bar"><i></i><i></i><i></i><span>${dom}</span></div><svg class="shot" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${svg}</svg><div class="cap"><b>${n}</b><small>${k}（サンプル作品）<br>${d}</small><em>サイトを開く →</em></div></a>`).join("");
+
+const plans=[
+  ["light","1ページプラン",30000,"",["縦に長い1ページのサイト","お店の紹介・メニュー・地図・連絡先","お問い合わせフォーム"],"納期 約1週間 ／ 修正2回まで無料"],
+  ["std","スタンダードプラン",80000,"いちばん人気",["5ページまで（トップ・メニュー・お店紹介・アクセス・お問い合わせなど）","Googleマップ埋め込み","ブログやお知らせ機能（ご自身で更新可）"],"納期 約2〜3週間 ／ 修正2回まで無料"],
+  ["pro","予約・集客プラン",120000,"",["スタンダードプランの内容すべて","予約フォーム、またはLINE・予約サービスとの連携","Googleビジネスプロフィール（地図の店舗情報）の設定"],"納期 約3〜4週間 ／ 修正3回まで無料"]
+];
+const opts=[["page","ページ追加","1ページあたり",10000,false],["logo","ロゴ作成","2案からお選びいただけます",15000,false],["text","文章作成代行","ヒアリングをもとに原稿を書きます",10000,true],["photo","写真素材の選定","雰囲気に合う素材写真を用意します",5000,false]];
+const care=["care","更新代行","メニュー変更やお知らせの更新（月3回まで）",3000];
+document.getElementById("plans").innerHTML=plans.map(([id,n,p,tag,li,meta])=>`<div class="plan${tag?" rec":""}">${tag?`<span class="tag">${tag}</span>`:""}<h3>${n}</h3><div class="yen">${p.toLocaleString("ja-JP")}<small>円</small></div><ul>${li.map(x=>`<li>${x}</li>`).join("")}</ul><div class="meta">${meta}</div></div>`).join("");
+document.getElementById("opts").innerHTML=opts.map(([,n,d,p])=>`<tr><td>${n}</td><td>${d}</td><td class="n">${yen(p)}</td></tr>`).join("")+`<tr><td>${care[1]}</td><td>${care[2]}</td><td class="n">月${yen(care[3])}</td></tr><tr><td>ドメイン・サーバー</td><td>お客さま名義でご契約いただきます（設定は無料で代行）</td><td class="n">年 約1.5万円〜</td></tr>`;
+
+document.getElementById("cplans").innerHTML=plans.map(([id,n,p],i)=>`<label class="choice"><input type="radio" name="plan" value="${id}" ${i===1?"checked":""}><span>${n}</span><b>${yen(p)}</b></label>`).join("");
+document.getElementById("copts").innerHTML=opts.map(([id,n,,p,on])=>`<label class="choice"><input type="checkbox" name="opt" value="${id}" ${on?"checked":""}><span>${n}</span><b>${yen(p)}</b></label>`).join("")+`<label class="choice"><input type="checkbox" id="care"><span>${care[1]}（月額）</span><b>月${yen(care[3])}</b></label>`;
+document.getElementById("c-plan").innerHTML=plans.map(([,n])=>`<option>${n}</option>`).join("")+"<option>まだ決めていない</option>";
+document.getElementById("c-plan").selectedIndex=3;
+
+const calcEl=document.getElementById("calc");
+let summary="";
+const calc=()=>{
+  const pid=calcEl.querySelector("input[name=plan]:checked").value;
+  const plan=plans.find(p=>p[0]===pid);
+  const chosen=[...calcEl.querySelectorAll("input[name=opt]:checked")].map(i=>opts.find(o=>o[0]===i.value));
+  const lines=[[plan[1],plan[2]],...chosen.map(o=>[o[1],o[3]])];
+  let sub=lines.reduce((a,[,p])=>a+p,0);
+  const mon=document.getElementById("monitor").checked;
+  const off=mon?Math.round(sub*.2):0;
+  if(mon)lines.push(["モニター割引（20%）",-off]);
+  const total=sub-off;
+  document.getElementById("total").textContent=yen(total);
+  document.getElementById("lines").innerHTML=lines.map(([n,p])=>`<li><span>${n}</span><b>${p<0?"−"+yen(-p):yen(p)}</b></li>`).join("");
+  const c=document.getElementById("care").checked;
+  document.getElementById("month").textContent=(c?`公開後は更新代行 月${yen(care[3])}。`:"")+"別途、ドメイン・サーバー代（年 約1.5万円〜）がかかります。";
+  summary=lines.map(([n,p])=>`${n}：${p<0?"−"+yen(-p):yen(p)}`).join("\n")+`\n合計（税込）：${yen(total)}`+(c?`\n更新代行：月${yen(care[3])}`:"");
+};
+calcEl.addEventListener("change",calc);calc();
+document.getElementById("copy").addEventListener("click",async e=>{
+  try{await navigator.clipboard.writeText(summary);e.target.textContent="コピーしました"}catch(err){e.target.textContent="コピーできませんでした"}
+  setTimeout(()=>{e.target.textContent="見積り内容をコピー"},2000);
+});
+
+const steps=[["お問い合わせ","フォームかメールでご連絡ください。"],["ヒアリング","オンラインか対面で30分ほど。費用はかかりません。"],["デザイン案","トップページの案を無料でお見せします。"],["ご契約・制作","内容が決まったら着手金50%をいただき制作します。"],["確認・公開","修正を反映し、残金のお支払い後に公開します。"],["1ヶ月サポート","公開後の小さな修正やご質問に無料で対応します。"]];
+document.getElementById("steps").innerHTML=steps.map(([h,p],i)=>`<div class="step"><b>${i+1}</b><h3>${h}</h3><p>${p}</p></div>`).join("");
+
+const faq=[["写真や文章がなくても頼めますか？","はい。文章はヒアリングをもとに作成でき（文章作成代行）、写真は素材写真で仮置きして、あとから差し替えることもできます。"],["公開後、自分で更新できますか？","お知らせやメニューは、管理画面からご自身で更新できるように作ります。更新方法の説明書もお渡しします。"],["ドメインやサーバーの費用は別ですか？","別途かかります。お店の持ち物になるよう、お客さま名義でご契約いただき、設定は無料で代行します。目安は年1.5万円ほどです。"],["遠方でも依頼できますか？","はい。打ち合わせはオンラインで行えるので、全国どこからでもご依頼いただけます。"]];
+document.getElementById("faq").innerHTML=faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join("");
+
+document.getElementById("form").addEventListener("submit",e=>{
+  e.preventDefault();
+  const m=document.getElementById("msg"),n=document.getElementById("c-name").value.trim(),mail=document.getElementById("c-mail").value.trim();
+  m.classList.add("on");
+  if(!n||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){m.textContent="お名前と、正しいメールアドレスを入力してください。";return}
+  m.textContent=`${n}さま、ありがとうございます。この内容で受け付けます。※このページはひな形のため、実際には送信されません。公開するときはフォームの送信先を設定してください。`;
+});
+}
+</script>
+</body>
+</html>
